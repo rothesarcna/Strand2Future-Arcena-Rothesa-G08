@@ -1,40 +1,318 @@
+{% extends 'base.html' %}
 
-{% extends "base.html" %}
-
-{% block title %}Admin Dashboard | Strand2Future{% endblock %}
+{% block title %}
+Administrator Dashboard | Strand2Future
+{% endblock %}
 
 {% block content %}
 
-<section class="dashboard-header">
-    <div>
-        <span class="hero-tag">ADMINISTRATION</span>
-        <h1>Welcome, {{ user.username }}!</h1>
-        <p>Manage Strand2Future and its student accounts.</p>
-    </div>
-</section>
+<div class="admin-management-container">
 
-<section class="dashboard-grid">
+    <div class="admin-management-banner">
 
-    <div class="dashboard-card">
-        <h3>Student Management</h3>
-        <p>View and manage registered student accounts.</p>
-    </div>
+        <span>ADMINISTRATOR WORKSPACE</span>
 
-    <div class="dashboard-card">
-        <h3>Course Management</h3>
-        <p>Manage the courses available in Strand2Future.</p>
+        <h1>Welcome, {{ request.user.username }}!</h1>
+
+        <p>
+            Manage career assessment content,
+            course information, and student activity.
+        </p>
+
     </div>
 
-    <div class="dashboard-card">
-        <h3>Assessment Management</h3>
-        <p>Manage assessment questions and answer options.</p>
+    <div class="admin-section-heading">
+
+        <h2>System Overview</h2>
+
+        <a href="{% url 'admin:index' %}"
+           class="btn-primary">
+            Open Administration
+        </a>
+
     </div>
 
-    <div class="dashboard-card">
-        <h3>Study Guide Management</h3>
-        <p>Manage study topics for different college courses.</p>
+    <div class="admin-stat-grid">
+
+        <div class="admin-stat-item">
+            <span>Registered Students</span>
+            <strong>{{ total_students }}</strong>
+        </div>
+
+        <div class="admin-stat-item">
+            <span>Available Courses</span>
+            <strong>{{ total_courses }}</strong>
+        </div>
+
+        <div class="admin-stat-item">
+            <span>Active Questions</span>
+            <strong>{{ active_questions }}</strong>
+        </div>
+
+        <div class="admin-stat-item">
+            <span>Answer Options</span>
+            <strong>{{ total_options }}</strong>
+        </div>
+
+        <div class="admin-stat-item">
+            <span>Scoring Rules</span>
+            <strong>{{ total_scoring_rules }}</strong>
+        </div>
+
+        <div class="admin-stat-item">
+            <span>Completed Assessments</span>
+            <strong>{{ completed_assessments }}</strong>
+        </div>
+
+        <div class="admin-stat-item">
+            <span>Generated Recommendations</span>
+            <strong>{{ total_recommendations }}</strong>
+        </div>
+
+        <div class="admin-stat-item">
+            <span>Unfinished Assessments</span>
+            <strong>{{ draft_assessments }}</strong>
+        </div>
+
     </div>
 
-</section>
+    <div class="admin-section-heading">
+
+        <h2>Management Center</h2>
+
+    </div>
+
+    <div class="admin-management-grid">
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">♙</div>
+
+            <h3>Student Management</h3>
+
+            <p>
+                View registered users and manage
+                account permissions.
+            </p>
+
+            <a href="{% url 'admin:auth_user_changelist' %}"
+               class="btn-secondary">
+                Manage Users
+            </a>
+
+        </article>
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">▤</div>
+
+            <h3>Course Management</h3>
+
+            <p>
+                Manage available college courses,
+                subjects, careers, and skills.
+            </p>
+
+            <a href="{% url 'admin:courses_course_changelist' %}"
+               class="btn-secondary">
+                Manage Courses
+            </a>
+
+        </article>
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">✦</div>
+
+            <h3>Assessment Questions</h3>
+
+            <p>
+                Configure assessment questions
+                and available answer options.
+            </p>
+
+            <a href="{% url 'admin:assessments_assessmentquestion_changelist' %}"
+               class="btn-secondary">
+                Manage Questions
+            </a>
+
+        </article>
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">≡</div>
+
+            <h3>Answer Options</h3>
+
+            <p>
+                Manage the choices associated
+                with assessment questions.
+            </p>
+
+            <a href="{% url 'admin:assessments_questionoption_changelist' %}"
+               class="btn-secondary">
+                Manage Options
+            </a>
+
+        </article>
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">◎</div>
+
+            <h3>Scoring Configuration</h3>
+
+            <p>
+                Configure the scoring weights
+                used to recommend courses.
+            </p>
+
+            <a href="{% url 'admin:assessments_optioncoursescore_changelist' %}"
+               class="btn-secondary">
+                Manage Scoring
+            </a>
+
+        </article>
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">◷</div>
+
+            <h3>Assessment Records</h3>
+
+            <p>
+                Monitor student assessment
+                attempts and completion status.
+            </p>
+
+            <a href="{% url 'admin:assessments_assessmentattempt_changelist' %}"
+               class="btn-secondary">
+                View Assessments
+            </a>
+
+        </article>
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">★</div>
+
+            <h3>Recommendations</h3>
+
+            <p>
+                Review automatically generated
+                course recommendations.
+            </p>
+
+            <a href="{% url 'admin:recommendations_recommendation_changelist' %}"
+               class="btn-secondary">
+                View Recommendations
+            </a>
+
+        </article>
+
+        <article class="admin-module-card">
+
+            <div class="admin-module-icon">♡</div>
+
+            <h3>Saved Courses</h3>
+
+            <p>
+                Monitor courses bookmarked
+                by registered students.
+            </p>
+
+            <a href="{% url 'admin:recommendations_savedcourse_changelist' %}"
+               class="btn-secondary">
+                View Saved Courses
+            </a>
+
+        </article>
+
+    </div>
+
+    <div class="admin-section-heading">
+
+        <h2>Recent Assessment Activity</h2>
+
+    </div>
+
+    <div class="admin-activity-card">
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-activity-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Date Started</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for attempt in recent_assessments %}
+
+                    <tr>
+
+                        <td>
+                            {{ attempt.student.username }}
+                        </td>
+
+                        <td>
+                            {{ attempt.started_at|date:"M d, Y" }}
+                        </td>
+
+                        <td>
+
+                            {% if attempt.is_completed %}
+
+                                <span class="history-status completed">
+                                    Completed
+                                </span>
+
+                            {% else %}
+
+                                <span class="history-status in-progress">
+                                    In Progress
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'admin:assessments_assessmentattempt_change' attempt.id %}">
+                                View Record
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">
+                            No assessment activity yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

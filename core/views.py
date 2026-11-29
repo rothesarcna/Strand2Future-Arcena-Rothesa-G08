@@ -7,6 +7,24 @@ from courses.models import Course
 from recommendations.models import SavedCourse
 from assessments.models import AssessmentAttempt
 
+from django.contrib.auth import get_user_model
+from django.core.exceptions import PermissionDenied
+from django.contrib.auth.decorators import login_required
+
+from courses.models import Course, Career, Skill
+
+from assessments.models import (
+    AssessmentQuestion,
+    QuestionOption,
+    OptionCourseScore,
+    AssessmentAttempt,
+)
+
+from recommendations.models import (
+    Recommendation,
+    SavedCourse,
+)
+
 
 def home(request):
     if request.user.is_authenticated:
@@ -49,11 +67,63 @@ def dashboard(request):
         context
     )
 
-
-@login_required(login_url='/accounts/login/')
+@login_required
 def admin_dashboard(request):
 
     if not request.user.is_staff:
-        return redirect('dashboard')
+        raise PermissionDenied(
+            "Administrator access is required."
+        )
 
-    return render(request, 'core/admin_dashboard.html')
+    User = get_user_model()
+
+    context = {
+
+        "total_students": User.objects.filter(
+            is_staff=False,
+            is_superuser=False,
+        ).count(),
+
+        "total_courses": Course.objects.count(),
+
+        "total_careers": Career.objects.count(),
+
+        "total_skills": Skill.objects.count(),
+
+        "total_questions": AssessmentQuestion.objects.count(),
+
+        "active_questions": AssessmentQuestion.objects.filter(
+            is_active=True,
+        ).count(),
+
+        "total_options": QuestionOption.objects.count(),
+
+        "total_scoring_rules": OptionCourseScore.objects.count(),
+
+        "total_assessments": AssessmentAttempt.objects.count(),
+
+        "completed_assessments": AssessmentAttempt.objects.filter(
+            is_completed=True,
+        ).count(),
+
+        "draft_assessments": AssessmentAttempt.objects.filter(
+            is_completed=False,
+        ).count(),
+
+        "total_recommendations": Recommendation.objects.count(),
+
+        "total_saved_courses": SavedCourse.objects.count(),
+
+        "recent_assessments": (
+            AssessmentAttempt.objects
+            .select_related("student")
+            .order_by("-started_at")[:5]
+        ),
+
+    }
+
+    return render(
+        request,
+        "core/admin_dashboard.html",
+        context,
+    )   

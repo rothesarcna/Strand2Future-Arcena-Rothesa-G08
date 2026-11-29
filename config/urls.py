@@ -2,6 +2,11 @@
 from django.contrib import admin
 from django.urls import path, include
 
+admin.site.site_header = "Strand2Future Administration"
+
+admin.site.site_title = "Strand2Future Admin"
+
+admin.site.index_title = "System Management"
 
 urlpatterns = [
 
