@@ -2334,3 +2334,209 @@ button {
     }
 }
 
+/* ==================================
+   ASSESSMENT RESULTS
+================================== */
+
+.results-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.results-heading {
+    margin-bottom: 28px;
+}
+
+.results-heading h1 {
+    font-size: 32px;
+    color: #183e2b;
+    margin: 10px 0;
+}
+
+.results-heading p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.results-success {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #edf8ef;
+    border: 1px solid #cce5d2;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 30px;
+}
+
+.results-success-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #278653;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.results-success h3 {
+    color: #21683c;
+    margin: 0 0 5px;
+}
+
+.results-success p {
+    margin: 0;
+    color: #52745e;
+    font-size: 14px;
+}
+
+.results-section-heading {
+    margin-bottom: 20px;
+}
+
+.results-section-heading h2 {
+    color: #183e2b;
+    margin-bottom: 6px;
+}
+
+.results-section-heading p {
+    color: #64748b;
+}
+
+.recommendation-list {
+    display: grid;
+    gap: 20px;
+}
+
+.recommendation-card {
+    background: #ffffff;
+    border: 1px solid #dce7df;
+    border-radius: 16px;
+    padding: 26px;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.recommendation-card:hover {
+    border-color: #278653;
+    box-shadow: 0 5px 18px rgba(39, 134, 83, 0.08);
+}
+
+.recommendation-first {
+    border: 2px solid #278653;
+}
+
+.recommendation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.recommendation-rank {
+    font-size: 20px;
+    font-weight: 700;
+    color: #278653;
+}
+
+.recommendation-badge {
+    background: #e8f5e9;
+    color: #21683c;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.recommendation-card h2 {
+    font-size: 23px;
+    color: #183e2b;
+    margin-bottom: 6px;
+}
+
+.recommendation-abbreviation {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.recommendation-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #f1f7f3;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.recommendation-score span {
+    font-size: 14px;
+    color: #52665a;
+}
+
+.recommendation-score strong {
+    color: #21683c;
+}
+
+.recommendation-description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.results-disclaimer {
+    padding: 20px;
+    margin: 25px 0;
+    border-left: 4px solid #278653;
+    background: #f3f7f4;
+    border-radius: 8px;
+}
+
+.results-disclaimer strong {
+    color: #21683c;
+}
+
+.results-disclaimer p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.assessment-errors {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    color: #be123c;
+}
+
+@media (max-width: 600px) {
+
+    .results-heading h1 {
+        font-size: 25px;
+    }
+
+    .recommendation-card {
+        padding: 18px;
+    }
+
+    .recommendation-card h2 {
+        font-size: 20px;
+    }
+
+    .recommendation-top {
+        flex-wrap: wrap;
+    }
+
+    .assessment-actions {
+        flex-direction: column;
+    }
+}

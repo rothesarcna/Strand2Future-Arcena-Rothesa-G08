@@ -15,4 +15,6 @@ urlpatterns = [
 
     path('assessment/', include('assessments.urls')),
 
+    path('recommendations/', include('recommendations.urls')),
+
 ]

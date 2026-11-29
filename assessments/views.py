@@ -1,4 +1,7 @@
+from django.core.exceptions import ValidationError
+from django.db import transaction
 
+from recommendations.services import generate_recommendations
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -90,8 +93,7 @@ def assessment_start(request):
     )
 
 
-@login_required(login_url='/accounts/login/')
-@require_http_methods(['GET', 'POST'])
+@login_required
 def assessment_take(request, attempt_id):
 
     check_student(request.user)
@@ -99,109 +101,135 @@ def assessment_take(request, attempt_id):
     attempt = get_object_or_404(
         AssessmentAttempt,
         id=attempt_id,
-        student=request.user
+        student=request.user,
     )
 
     if attempt.is_completed:
-        messages.info(
-            request,
-            'This assessment has already been completed.'
+        return redirect(
+            "assessment_results",
+            attempt_id=attempt.id,
         )
-        return redirect('assessment_start')
 
-    questions = list(get_active_questions())
+    questions = get_active_questions()
 
-    if request.method == 'POST':
+    if request.method == "POST":
+
+        action = request.POST.get("action", "save")
+        is_submission = action == "submit"
 
         form = AssessmentForm(
             request.POST,
             questions=questions,
-            attempt=attempt
+            attempt=attempt,
+            require_all=is_submission,
         )
 
         if form.is_valid():
 
-            with transaction.atomic():
+            try:
 
-                locked_attempt = (
-                    AssessmentAttempt.objects
-                    .select_for_update()
-                    .get(
-                        id=attempt.id,
-                        student=request.user
-                    )
-                )
+                with transaction.atomic():
 
-                if locked_attempt.is_completed:
-                    messages.error(
-                        request,
-                        'Completed assessments cannot be edited.'
-                    )
-                    return redirect('assessment_start')
-
-                for question in questions:
-
-                    option = form.cleaned_data.get(
-                        f'question_{question.id}'
+                    attempt = (
+                        AssessmentAttempt.objects
+                        .select_for_update()
+                        .get(
+                            id=attempt.id,
+                            student=request.user,
+                        )
                     )
 
-                    if option:
-
-                        AttemptAnswer.objects.update_or_create(
-                            attempt=locked_attempt,
-                            question=question,
-                            defaults={
-                                'selected_option': option
-                            }
+                    if attempt.is_completed:
+                        return redirect(
+                            "assessment_results",
+                            attempt_id=attempt.id,
                         )
 
-                    else:
+                    for question in questions:
 
-                        AttemptAnswer.objects.filter(
-                            attempt=locked_attempt,
-                            question=question
-                        ).delete()
+                        selected_option = (
+                            form.cleaned_data.get(
+                                f"question_{question.id}"
+                            )
+                        )
 
-            messages.success(
-                request,
-                'Your assessment progress has been saved.'
-            )
+                        if selected_option:
 
-            return redirect(
-                'assessment_take',
-                attempt_id=attempt.id
-            )
+                            AttemptAnswer.objects.update_or_create(
+                                attempt=attempt,
+                                question=question,
+                                defaults={
+                                    "selected_option": selected_option
+                                },
+                            )
+
+                        else:
+
+                            AttemptAnswer.objects.filter(
+                                attempt=attempt,
+                                question=question,
+                            ).delete()
+
+                    if is_submission:
+
+                        generate_recommendations(attempt)
+
+                if is_submission:
+
+                    messages.success(
+                        request,
+                        "Assessment completed successfully!"
+                    )
+
+                    return redirect(
+                        "assessment_results",
+                        attempt_id=attempt.id,
+                    )
+
+                messages.success(
+                    request,
+                    "Your assessment progress has been saved."
+                )
+
+                return redirect(
+                    "assessment_take",
+                    attempt_id=attempt.id,
+                )
+
+            except ValidationError as error:
+
+                form.add_error(None, error)
 
     else:
 
         form = AssessmentForm(
             questions=questions,
-            attempt=attempt
+            attempt=attempt,
+            require_all=False,
         )
 
-    question_ids = [question.id for question in questions]
+    total_questions = questions.count()
 
     answered_count = attempt.answers.filter(
-        question_id__in=question_ids
+        question__in=questions
     ).count()
-
-    total_questions = len(questions)
 
     progress = (
         round(answered_count / total_questions * 100)
-        if total_questions else 0
+        if total_questions
+        else 0
     )
 
     context = {
-        'attempt': attempt,
-        'form': form,
-        'answered_count': answered_count,
-        'total_questions': total_questions,
-        'progress': progress
+        "attempt": attempt,
+        "form": form,
+        "total_questions": total_questions,
+        "answered_count": answered_count,
+        "progress": progress,
     }
 
     return render(
         request,
-        'assessment/assessment.html',
-        context
+        "assessment/assessment.html",
+        context,
     )
