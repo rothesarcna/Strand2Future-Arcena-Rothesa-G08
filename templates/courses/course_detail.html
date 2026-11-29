@@ -1,142 +1,341 @@
-
 {% extends "base.html" %}
 
 {% block title %}{{ course.name }} | Strand2Future{% endblock %}
 
 {% block content %}
+
 <div class="course-detail-page">
 
+    <!-- ==================================
+         TOP NAVIGATION
+    =================================== -->
+
     <div class="course-detail-top">
+
         <a href="{% url 'course_list' %}" class="back-link">
             ← Back to Course Catalog
         </a>
-        <span class="hero-tag">COURSE INFORMATION</span>
+
+        <span class="hero-tag">
+            COURSE INFORMATION
+        </span>
+
     </div>
 
+    <!-- ==================================
+         COURSE HERO CARD
+    =================================== -->
+
     <section class="course-hero-card">
+
         <div class="course-hero-content">
-            <span class="course-hero-label">EXPLORE YOUR FUTURE</span>
+
+            <span class="course-hero-label">
+                EXPLORE YOUR FUTURE
+            </span>
+
             <h1>{{ course.name }}</h1>
 
             {% if course.abbreviation %}
+
                 <span class="course-abbreviation">
                     {{ course.abbreviation }}
                 </span>
+
             {% endif %}
 
-            <p>{{ course.description|default:"No course description available yet." }}</p>
+            <p>
+                {{ course.description|default:"No course description available yet." }}
+            </p>
 
             {% if course.duration_years %}
+
                 <div class="course-duration">
+
                     <span>◷</span>
+
                     {{ course.duration_years }} Years
+
                 </div>
+
             {% endif %}
+
+            <!-- ==================================
+                 STUDENT COURSE BOOKMARKING
+            =================================== -->
+
+            {% if user.is_authenticated and not user.is_staff and not user.is_superuser %}
+
+                <div class="course-bookmark-actions">
+
+                    <form method="POST"
+                          action="{% if is_saved %}{% url 'remove_saved_course' course.id %}{% else %}{% url 'save_course' course.id %}{% endif %}">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="next"
+                               value="{{ request.path }}">
+
+                        {% if is_saved %}
+
+                            <button type="submit"
+                                    class="course-bookmark-button is-saved"
+                                    title="Remove from saved courses">
+
+                                <span>♥</span>
+                                Remove from Saved
+
+                            </button>
+
+                        {% else %}
+
+                            <button type="submit"
+                                    class="course-bookmark-button">
+
+                                <span>♡</span>
+                                Save Course
+
+                            </button>
+
+                        {% endif %}
+
+                    </form>
+
+                    {% if is_saved %}
+
+                        <a href="{% url 'saved_courses' %}"
+                           class="course-saved-link">
+
+                            View Saved Courses →
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
         </div>
+
         <div class="course-hero-icon">🎓</div>
+
     </section>
 
+    <!-- ==================================
+         CURRICULUM AND SUBJECTS
+    =================================== -->
+
     <section class="detail-section">
+
         <div class="detail-section-heading">
+
             <div>
-                <span class="section-label">WHAT YOU WILL LEARN</span>
+
+                <span class="section-label">
+                    WHAT YOU WILL LEARN
+                </span>
+
                 <h2>Curriculum and Subjects</h2>
-                <p>Explore the subjects included in this course.</p>
+
+                <p>
+                    Explore the subjects included in this course.
+                </p>
+
             </div>
-            <span class="detail-count">{{ course.subjects.count }} Subjects</span>
+
+            <span class="detail-count">
+                {{ course.subjects.count }} Subjects
+            </span>
+
         </div>
 
-        {% regroup course.subjects.all by year_level as subject_years %}
+        {% regroup course.subjects.all|dictsort:"year_level" by year_level as subject_years %}
 
         <div class="curriculum-list">
+
             {% for year in subject_years %}
+
                 <div class="curriculum-group">
+
                     <h3>Year {{ year.grouper }}</h3>
 
                     {% for subject in year.list %}
+
                         <div class="subject-item">
+
                             <div class="subject-main">
-                                <div class="subject-icon">📘</div>
+
+                                <div class="subject-icon">
+                                    📘
+                                </div>
+
                                 <div>
-                                    <strong>{{ subject.subject_name }}</strong>
+
+                                    <strong>
+                                        {{ subject.subject_name }}
+                                    </strong>
 
                                     {% if subject.subject_code %}
+
                                         <span class="subject-code">
                                             {{ subject.subject_code }}
                                         </span>
+
                                     {% endif %}
 
                                     {% if subject.description %}
-                                        <p>{{ subject.description }}</p>
+
+                                        <p>
+                                            {{ subject.description }}
+                                        </p>
+
                                     {% endif %}
+
                                 </div>
+
                             </div>
 
                             <span class="semester-label">
                                 {{ subject.semester }}
                             </span>
+
                         </div>
+
                     {% endfor %}
+
                 </div>
+
             {% empty %}
+
                 <div class="detail-empty-state">
+
                     <span>📚</span>
-                    <strong>No curriculum available yet</strong>
-                    <p>Subject information will appear here once added.</p>
+
+                    <strong>
+                        No curriculum available yet
+                    </strong>
+
+                    <p>
+                        Subject information will appear here once added.
+                    </p>
+
                 </div>
+
             {% endfor %}
+
         </div>
+
     </section>
 
+    <!-- ==================================
+         CAREERS AND RELATED SKILLS
+    =================================== -->
+
     <div class="detail-info-grid">
+
+        <!-- CAREER OPPORTUNITIES -->
+
         <section class="detail-section">
+
             <div class="detail-section-heading">
+
                 <div>
-                    <span class="section-label">CAREER PATH</span>
+
+                    <span class="section-label">
+                        CAREER PATH
+                    </span>
+
                     <h2>Career Opportunities</h2>
+
                 </div>
+
             </div>
 
             <div class="detail-tags">
+
                 {% for career in course.careers.all %}
+
                     <span class="detail-tag">
-                        <span>↗</span> {{ career.title }}
+
+                        <span>↗</span>
+
+                        {{ career.title }}
+
                     </span>
+
                 {% empty %}
+
                     <p class="empty-message">
                         Career information is not available yet.
                     </p>
+
                 {% endfor %}
+
             </div>
+
         </section>
 
+        <!-- RELATED SKILLS -->
+
         <section class="detail-section">
+
             <div class="detail-section-heading">
+
                 <div>
-                    <span class="section-label">SKILLS DEVELOPMENT</span>
+
+                    <span class="section-label">
+                        SKILLS DEVELOPMENT
+                    </span>
+
                     <h2>Related Skills</h2>
+
                 </div>
+
             </div>
 
             <div class="detail-tags">
+
                 {% for skill in course.skills.all %}
+
                     <span class="detail-tag">
-                        <span>✓</span> {{ skill.name }}
+
+                        <span>✓</span>
+
+                        {{ skill.name }}
+
                     </span>
+
                 {% empty %}
+
                     <p class="empty-message">
                         Skill information is not available yet.
                     </p>
+
                 {% endfor %}
+
             </div>
+
         </section>
+
     </div>
 
+    <!-- ==================================
+         BOTTOM NAVIGATION
+    =================================== -->
+
     <div class="course-detail-bottom">
-        <a href="{% url 'course_list' %}" class="course-back-button">
+
+        <a href="{% url 'course_list' %}"
+           class="course-back-button">
+
             ← Back to Course Catalog
+
         </a>
+
     </div>
 
 </div>
+
 {% endblock %}

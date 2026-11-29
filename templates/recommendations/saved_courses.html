@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Saved Courses | Strand2Future
+{% endblock %}
+
+{% block content %}
+
+<div class="saved-container">
+
+    <div class="saved-heading">
+
+        <div>
+
+            <span class="assessment-label">
+                YOUR PERSONAL COLLECTION
+            </span>
+
+            <h1>Saved Courses</h1>
+
+            <p>
+                Keep track of the courses you are
+                interested in pursuing.
+            </p>
+
+        </div>
+
+        <a href="{% url 'course_list' %}"
+           class="btn-primary">
+
+            Explore Courses
+
+        </a>
+
+    </div>
+
+    <div class="saved-summary">
+
+        <span>Total Saved Courses</span>
+
+        <strong>{{ total_saved }}</strong>
+
+    </div>
+
+    <div class="saved-course-grid">
+
+        {% for item in saved_courses %}
+
+        <article class="saved-course-card">
+
+            <div class="saved-course-header">
+
+                <span class="saved-course-abbreviation">
+
+                    {{ item.course.abbreviation }}
+
+                </span>
+
+                <span class="saved-course-icon">♥</span>
+
+            </div>
+
+            <h2>{{ item.course.name }}</h2>
+
+            <p class="saved-course-duration">
+
+                {{ item.course.duration_years }}-year program
+
+            </p>
+
+            <p class="saved-course-description">
+
+                {{ item.course.description|truncatewords:30 }}
+
+            </p>
+
+            <small class="saved-course-date">
+
+                Saved on {{ item.saved_at|date:"M d, Y" }}
+
+            </small>
+
+            <div class="saved-course-actions">
+
+                <a href="{% url 'course_detail' item.course.id %}"
+                   class="btn-primary">
+
+                    View Course
+
+                </a>
+
+                <form method="POST"
+                      action="{% url 'remove_saved_course' item.course.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="next"
+                           value="{{ request.path }}">
+
+                    <button type="submit"
+                            class="btn-danger-outline">
+
+                        Remove
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="saved-empty">
+
+            <div class="saved-empty-icon">♡</div>
+
+            <h2>No Saved Courses Yet</h2>
+
+            <p>
+                Explore the course catalog or take a career
+                assessment to discover courses that match
+                your interests.
+            </p>
+
+            <div class="assessment-actions">
+
+                <a href="{% url 'course_list' %}"
+                   class="btn-primary">
+
+                    Browse Courses
+
+                </a>
+
+                <a href="{% url 'assessment_start' %}"
+                   class="btn-secondary">
+
+                    Take Assessment
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
