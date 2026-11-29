@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Assessment History | Strand2Future
+{% endblock %}
+
+{% block content %}
+
+<div class="history-container">
+
+    <div class="history-heading">
+
+        <div>
+
+            <span class="assessment-label">
+                YOUR CAREER JOURNEY
+            </span>
+
+            <h1>Assessment History</h1>
+
+            <p>
+                Revisit your previous assessments,
+                recommendations, and unfinished progress.
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'assessment_start' %}"
+            class="btn-primary"
+        >
+            Take Assessment
+        </a>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="history-stats">
+
+        <div class="history-stat-card">
+
+            <span>Total Assessments</span>
+
+            <strong>{{ total_attempts }}</strong>
+
+        </div>
+
+        <div class="history-stat-card">
+
+            <span>Completed</span>
+
+            <strong>{{ completed_attempts }}</strong>
+
+        </div>
+
+        <div class="history-stat-card">
+
+            <span>In Progress</span>
+
+            <strong>{{ draft_attempts }}</strong>
+
+        </div>
+
+    </div>
+
+    <!-- Assessment Records -->
+
+    <div class="history-list">
+
+        {% for attempt in attempts %}
+
+        <article class="history-card">
+
+            <div class="history-card-header">
+
+                <div>
+
+                    <h3>Career Assessment</h3>
+
+                    <p>
+                        Started on
+                        {{ attempt.started_at|date:"F d, Y" }}
+                    </p>
+
+                </div>
+
+                {% if attempt.is_completed %}
+
+                    <span class="history-status completed">
+                        Completed
+                    </span>
+
+                {% else %}
+
+                    <span class="history-status in-progress">
+                        In Progress
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="history-details">
+
+                <div>
+
+                    <span>Questions Answered</span>
+
+                    <strong>
+                        {{ attempt.answer_count }}
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Recommendations</span>
+
+                    <strong>
+                        {{ attempt.recommendation_count }}
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Completed On</span>
+
+                    <strong>
+
+                        {% if attempt.completed_at %}
+
+                            {{ attempt.completed_at|date:"M d, Y" }}
+
+                        {% else %}
+
+                            Not yet completed
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="history-actions">
+
+                {% if attempt.is_completed %}
+
+                    <a
+                        href="{% url 'assessment_results' attempt.id %}"
+                        class="btn-primary"
+                    >
+                        View Results
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{% url 'assessment_take' attempt.id %}"
+                        class="btn-primary"
+                    >
+                        Resume Assessment
+                    </a>
+
+                {% endif %}
+
+                <a
+                    href="{% url 'assessment_delete' attempt.id %}"
+                    class="btn-danger-outline"
+                >
+                    Delete
+                </a>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="history-empty">
+
+            <div class="history-empty-icon">
+                ✦
+            </div>
+
+            <h2>No Assessments Yet</h2>
+
+            <p>
+                Take your first career assessment
+                to discover courses that match
+                your interests and strengths.
+            </p>
+
+            <a
+                href="{% url 'assessment_start' %}"
+                class="btn-primary"
+            >
+                Start Career Assessment
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

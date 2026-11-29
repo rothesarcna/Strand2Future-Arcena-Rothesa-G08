@@ -1,3 +1,6 @@
+from django.db.models import Count
+from django.views.decorators.http import require_http_methods
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
@@ -232,4 +235,74 @@ def assessment_take(request, attempt_id):
         request,
         "assessment/assessment.html",
         context,
+    )
+
+@login_required
+def assessment_history(request):
+
+    check_student(request.user)
+
+    attempts = (
+        AssessmentAttempt.objects
+        .filter(student=request.user)
+        .annotate(
+            answer_count=Count(
+                "answers",
+                distinct=True,
+            ),
+            recommendation_count=Count(
+                "recommendations",
+                distinct=True,
+            ),
+        )
+        .order_by("-started_at")
+    )
+
+    context = {
+        "attempts": attempts,
+        "total_attempts": attempts.count(),
+        "completed_attempts": attempts.filter(
+            is_completed=True
+        ).count(),
+        "draft_attempts": attempts.filter(
+            is_completed=False
+        ).count(),
+    }
+
+    return render(
+        request,
+        "assessment/history.html",
+        context,
+    )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def assessment_delete(request, attempt_id):
+
+    check_student(request.user)
+
+    attempt = get_object_or_404(
+        AssessmentAttempt,
+        id=attempt_id,
+        student=request.user,
+    )
+
+    if request.method == "POST":
+
+        attempt.delete()
+
+        messages.success(
+            request,
+            "Assessment record deleted successfully."
+        )
+
+        return redirect("assessment_history")
+
+    return render(
+        request,
+        "assessment/confirm_delete.html",
+        {
+            "attempt": attempt,
+        },
     )

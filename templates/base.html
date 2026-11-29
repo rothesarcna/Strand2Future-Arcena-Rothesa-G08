@@ -63,9 +63,15 @@
                 </a>
 
                 <a href="{% url 'assessment_start' %}"
-                class="nav-link {% if request.resolver_match.url_name == 'assessment_start' or request.resolver_match.url_name == 'assessment_take' %}active{% endif %}">
+                    class="nav-link {% if request.resolver_match.url_name == 'assessment_start' or request.resolver_match.url_name == 'assessment_take' %}active{% endif %}">
                     <span class="nav-icon">✦</span>
                     <span>Career Assessment</span>
+                </a>
+
+                <a href="{% url 'assessment_history' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'assessment_history' or request.resolver_match.url_name == 'assessment_delete' or request.resolver_match.url_name == 'assessment_results' %}active{% endif %}">
+                    <span class="nav-icon">◷</span>
+                    <span>Assessment History</span>
                 </a>
 
 
