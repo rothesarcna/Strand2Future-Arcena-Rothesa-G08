@@ -8,6 +8,7 @@ admin.site.site_title = "Strand2Future Admin"
 
 admin.site.index_title = "System Management"
 
+
 urlpatterns = [
 
     path('admin/', admin.site.urls),

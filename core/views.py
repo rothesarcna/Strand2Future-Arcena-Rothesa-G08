@@ -25,6 +25,7 @@ from recommendations.models import (
     SavedCourse,
 )
 
+from accounts.decorators import admin_required
 
 def home(request):
     if request.user.is_authenticated:
@@ -67,7 +68,7 @@ def dashboard(request):
         context
     )
 
-@login_required
+@admin_required
 def admin_dashboard(request):
 
     if not request.user.is_staff:
