@@ -2841,3 +2841,201 @@ button {
     }
 
 }
+
+/* ==================================
+   ADMINISTRATOR MANAGEMENT
+================================== */
+
+.admin-management-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.admin-management-banner {
+    background: linear-gradient(
+        135deg,
+        #00875f,
+        #065f46
+    );
+    color: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.admin-management-banner span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+}
+
+.admin-management-banner h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.admin-management-banner p {
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 28px 0 18px;
+}
+
+.admin-section-heading h2 {
+    font-size: 22px;
+    color: #183e2b;
+}
+
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.admin-stat-item {
+    background: #ffffff;
+    border: 1px solid #e2e8e4;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-stat-item span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.admin-stat-item strong {
+    font-size: 30px;
+    color: #183e2b;
+}
+
+.admin-management-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.admin-module-card {
+    background: #ffffff;
+    border: 1px solid #e2e8e4;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.admin-module-card:hover {
+    border-color: #00875f;
+    box-shadow: 0 5px 15px rgba(0, 135, 95, 0.07);
+}
+
+.admin-module-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: #e8f5ed;
+    color: #00875f;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.admin-module-card h3 {
+    font-size: 17px;
+    color: #183e2b;
+    margin-bottom: 10px;
+}
+
+.admin-module-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.admin-activity-card {
+    background: #ffffff;
+    border: 1px solid #e2e8e4;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.admin-table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-activity-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-activity-table th {
+    background: #f4f8f5;
+    color: #52665a;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px;
+}
+
+.admin-activity-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #edf0ee;
+    color: #334155;
+    font-size: 13px;
+}
+
+.admin-activity-table a {
+    color: #00875f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-activity-table a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-management-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-stat-grid,
+    .admin-management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .admin-management-banner {
+        padding: 24px;
+    }
+
+}
