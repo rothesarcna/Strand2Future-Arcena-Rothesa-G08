@@ -1,189 +1,344 @@
+{% extends 'base.html' %}
 
-{% extends "base.html" %}
-
-{% block title %}Dashboard | Strand2Future{% endblock %}
+{% block title %}
+Student Dashboard | Strand2Future
+{% endblock %}
 
 {% block content %}
 
-<!-- Welcome Banner -->
-<section class="welcome-banner">
+<div class="student-dashboard">
 
-    <div>
-        <h1>
-            Welcome back,
-            {{ user.first_name|default:user.username }}!
-        </h1>
+    <!-- WELCOME BANNER -->
 
-        <p>
-            Your college journey starts with understanding your interests.
-            Explore your options and plan your future.
-        </p>
+    <section class="student-welcome">
+
+        <div>
+
+            <span class="student-welcome-label">
+                YOUR CAREER JOURNEY
+            </span>
+
+            <h1>
+                Welcome, {{ user.first_name|default:user.username }}!
+            </h1>
+
+            <p>
+                Discover your strengths, explore college courses,
+                and confidently plan your future.
+            </p>
+
+            {% if draft_attempt %}
+
+                <a href="{% url 'assessment_take' draft_attempt.id %}"
+                   class="student-welcome-button">
+
+                    Resume Assessment →
+
+                </a>
+
+            {% elif latest_attempt %}
+
+                <a href="{% url 'assessment_results' latest_attempt.id %}"
+                   class="student-welcome-button">
+
+                    View My Recommendations →
+
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'assessment_start' %}"
+                   class="student-welcome-button">
+
+                    Discover Your Career Path →
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- DATABASE-DRIVEN STATISTICS -->
+
+    <div class="student-stat-grid">
+
+        <a href="{% url 'course_list' %}"
+           class="student-stat-card">
+
+            <span class="student-stat-icon">▤</span>
+
+            <span>Available Courses</span>
+
+            <strong>{{ total_courses }}</strong>
+
+            <small>Explore course catalog →</small>
+
+        </a>
+
+        <a href="{% url 'saved_courses' %}"
+           class="student-stat-card">
+
+            <span class="student-stat-icon">♡</span>
+
+            <span>Saved Courses</span>
+
+            <strong>{{ saved_courses_count }}</strong>
+
+            <small>View your collection →</small>
+
+        </a>
+
+        <a href="{% url 'assessment_history' %}"
+           class="student-stat-card">
+
+            <span class="student-stat-icon">✓</span>
+
+            <span>Completed Assessments</span>
+
+            <strong>{{ completed_assessments }}</strong>
+
+            <small>View assessment history →</small>
+
+        </a>
+
     </div>
 
-    <div class="welcome-decoration">✦</div>
+    <!-- LATEST RECOMMENDATIONS -->
 
-</section>
+    <div class="student-section-heading">
 
+        <div>
 
-<!-- Page Heading -->
-<div class="page-heading">
+            <h2>Your Latest Recommendations</h2>
 
-    <div>
-        <h1>Student Dashboard</h1>
-        <p>Here's an overview of your Strand2Future account.</p>
+            <p>
+                Courses matched to your assessment responses.
+            </p>
+
+        </div>
+
+        {% if latest_attempt %}
+
+            <a href="{% url 'assessment_results' latest_attempt.id %}"
+               class="btn-secondary">
+
+                View All Results
+
+            </a>
+
+        {% endif %}
+
     </div>
 
-    <a href="{% url 'course_list' %}" class="primary-button">
-        Explore Courses →
-    </a>
+    {% if latest_recommendations %}
+
+        <div class="student-recommendation-grid">
+
+            {% for item in latest_recommendations %}
+
+                <article class="student-recommendation-card">
+
+                    <div class="student-recommendation-top">
+
+                        <span>#{{ item.rank }}</span>
+
+                        <strong>{{ item.score }} points</strong>
+
+                    </div>
+
+                    <h3>{{ item.course.name }}</h3>
+
+                    <p>
+                        {{ item.course.abbreviation }}
+                        · {{ item.course.duration_years }} years
+                    </p>
+
+                    <a href="{% url 'course_detail' item.course.id %}"
+                       class="btn-secondary">
+
+                        Explore Course
+
+                    </a>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="student-empty-card">
+
+            <div class="student-empty-icon">✦</div>
+
+            <h3>Discover Your Course Matches</h3>
+
+            <p>
+                Complete your career assessment to receive
+                personalized course recommendations.
+            </p>
+
+            <a href="{% url 'assessment_start' %}"
+               class="btn-primary">
+
+                {% if draft_attempt %}
+                    Resume Assessment
+                {% else %}
+                    Start Assessment
+                {% endif %}
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <!-- QUICK ACCESS -->
+
+    <div class="student-section-heading">
+
+        <div>
+
+            <h2>Quick Access</h2>
+
+            <p>Continue planning your college journey.</p>
+
+        </div>
+
+    </div>
+
+    <div class="student-quick-grid">
+
+        <a href="{% url 'assessment_start' %}"
+           class="student-quick-card">
+
+            <span class="student-stat-icon">✦</span>
+
+            <h3>Career Assessment</h3>
+
+            <p>
+                Discover courses that match your interests.
+            </p>
+
+            <span class="student-quick-link">Get started →</span>
+
+        </a>
+
+        <a href="{% url 'course_list' %}"
+           class="student-quick-card">
+
+            <span class="student-stat-icon">▤</span>
+
+            <h3>Explore Courses</h3>
+
+            <p>
+                Learn about subjects, careers, and skills.
+            </p>
+
+            <span class="student-quick-link">Browse courses →</span>
+
+        </a>
+
+        <a href="{% url 'saved_courses' %}"
+           class="student-quick-card">
+
+            <span class="student-stat-icon">♡</span>
+
+            <h3>Saved Courses</h3>
+
+            <p>
+                Revisit your personal course collection.
+            </p>
+
+            <span class="student-quick-link">View collection →</span>
+
+        </a>
+
+        <a href="{% url 'assessment_history' %}"
+           class="student-quick-card">
+
+            <span class="student-stat-icon">◷</span>
+
+            <h3>Assessment History</h3>
+
+            <p>
+                Review previous assessments and results.
+            </p>
+
+            <span class="student-quick-link">View history →</span>
+
+        </a>
+
+    </div>
+
+    <!-- RECENTLY SAVED COURSES -->
+
+    <div class="student-section-heading">
+
+        <div>
+
+            <h2>Recently Saved Courses</h2>
+
+            <p>Continue exploring your shortlisted courses.</p>
+
+        </div>
+
+        <a href="{% url 'saved_courses' %}"
+           class="btn-secondary">
+
+            View Saved Courses
+
+        </a>
+
+    </div>
+
+    <div class="student-saved-list">
+
+        {% for item in recent_saved_courses %}
+
+            <a href="{% url 'course_detail' item.course.id %}"
+               class="student-saved-row">
+
+                <div class="student-stat-icon">▤</div>
+
+                <div class="student-saved-info">
+
+                    <h3>{{ item.course.name }}</h3>
+
+                    <p>{{ item.course.abbreviation }}</p>
+
+                </div>
+
+                <span class="student-quick-link">Explore →</span>
+
+            </a>
+
+        {% empty %}
+
+            <div class="student-empty-card">
+
+                <h3>Your collection is empty</h3>
+
+                <p>
+                    Save interesting courses to revisit them later.
+                </p>
+
+                <a href="{% url 'course_list' %}"
+                   class="btn-primary">
+
+                    Explore Courses
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
 
 </div>
-
-
-<!-- Dashboard Statistics -->
-<section class="dashboard-grid">
-
-    <div class="dashboard-stat">
-
-        <div class="stat-icon">▤</div>
-
-        <h2>{{ course_count }}</h2>
-
-        <p>Available Courses</p>
-
-    </div>
-
-
-    <div class="dashboard-stat">
-
-        <div class="stat-icon">☆</div>
-
-        <h2>{{ saved_count }}</h2>
-
-        <p>Saved Courses</p>
-
-    </div>
-
-
-    <div class="dashboard-stat">
-
-        <div class="stat-icon">✓</div>
-
-        <h2>{{ completed_assessments }}</h2>
-
-        <p>Completed Assessments</p>
-
-    </div>
-
-</section>
-
-
-<!-- Lower Dashboard Section -->
-<section class="dashboard-lower-grid">
-
-    <!-- Student Information -->
-    <div class="card">
-
-        <h2 class="section-title">Student Information</h2>
-
-        <p class="section-description">
-            Your registered student details.
-        </p>
-
-        <div class="profile-information">
-
-            <div class="profile-item">
-                <span>Full Name</span>
-                <strong>
-                    {{ user.get_full_name|default:user.username }}
-                </strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Username</span>
-                <strong>{{ user.username }}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Email Address</span>
-                <strong>{{ user.email|default:"Not provided" }}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>School</span>
-                <strong>
-                    {{ profile.school_name|default:"Not provided" }}
-                </strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Grade Level</span>
-                <strong>
-                    {{ profile.grade_level|default:"Not provided" }}
-                </strong>
-            </div>
-
-            <div class="profile-item">
-                <span>SHS Strand</span>
-                <strong>
-                    {{ profile.strand|default:"Not provided" }}
-                </strong>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Quick Access -->
-    <div class="card">
-
-        <h2 class="section-title">Quick Access</h2>
-
-        <p class="section-description">
-            Continue exploring your college options.
-        </p>
-
-        <div class="quick-links">
-
-            <a href="{% url 'course_list' %}" class="quick-link">
-                <span>Explore Course Catalog</span>
-                <span>→</span>
-            </a>
-
-            <a href="{% url 'course_list' %}" class="quick-link">
-                <span>View Course Details</span>
-                <span>→</span>
-            </a>
-
-            <a href="{% url 'course_list' %}" class="quick-link">
-                <span>Discover Career Opportunities</span>
-                <span>→</span>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Getting Started -->
-<section class="card" style="margin-top: 22px;">
-
-    <h2 class="section-title">Start Planning Your Future</h2>
-
-    <p class="section-description">
-        Take time to explore different college courses and learn
-        about the opportunities available to you.
-    </p>
-
-    <div style="margin-top: 18px;">
-        <a href="{% url 'course_list' %}" class="primary-button">
-            Browse Courses →
-        </a>
-    </div>
-
-</section>
 
 {% endblock %}

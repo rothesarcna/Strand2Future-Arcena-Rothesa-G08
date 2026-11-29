@@ -97,12 +97,58 @@
                 {{ recommendation.course.description|truncatewords:35 }}
             </p>
 
-            <a
-                href="{% url 'course_detail' recommendation.course.id %}"
-                class="btn-primary"
-            >
+            <div class="saved-course-actions">
+
+        <a href="{% url 'course_detail' recommendation.course.id %}"
+            class="btn-primary">
+
                 Explore Course
+
             </a>
+
+            {% if recommendation.course.id in saved_course_ids %}
+
+                <form method="POST"
+                    action="{% url 'remove_saved_course' recommendation.course.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                        name="next"
+                        value="{{ request.path }}">
+
+                    <button type="submit"
+                            class="btn-secondary">
+
+                        ♥ Saved
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <form method="POST"
+                    action="{% url 'save_course' recommendation.course.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                        name="next"
+                        value="{{ request.path }}">
+
+                    <button type="submit"
+                            class="btn-secondary">
+
+                        ♡ Save Course
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
 
         </article>
 

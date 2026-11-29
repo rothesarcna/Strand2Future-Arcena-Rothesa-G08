@@ -3,7 +3,6 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 
 from accounts.models import StudentProfile
-from courses.models import Course
 from recommendations.models import SavedCourse
 from assessments.models import AssessmentAttempt
 
@@ -27,6 +26,12 @@ from recommendations.models import (
 
 from accounts.decorators import admin_required
 
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+
+
+from recommendations.models import Recommendation, SavedCourse
+
 def home(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
@@ -34,38 +39,78 @@ def home(request):
     return render(request, 'core/home.html')
 
 
-@login_required(login_url='/accounts/login/')
+@login_required
 def dashboard(request):
 
     if request.user.is_staff:
-        return redirect('admin_dashboard')
 
-    profile = StudentProfile.objects.filter(
+        return redirect("admin_dashboard")
+
+    student_profile = StudentProfile.objects.filter(
         user=request.user
     ).first()
 
-    course_count = Course.objects.count()
-
-    saved_count = SavedCourse.objects.filter(
+    attempts = AssessmentAttempt.objects.filter(
         student=request.user
-    ).count()
+    )
 
-    completed_assessments = AssessmentAttempt.objects.filter(
-        student=request.user,
+    completed_attempts = attempts.filter(
         is_completed=True
-    ).count()
+    )
+
+    draft_attempt = attempts.filter(
+        is_completed=False
+    ).order_by("-started_at").first()
+
+    latest_attempt = completed_attempts.order_by(
+        "-completed_at"
+    ).first()
+
+    latest_recommendations = Recommendation.objects.none()
+
+    if latest_attempt:
+
+        latest_recommendations = (
+            Recommendation.objects
+            .filter(attempt=latest_attempt)
+            .select_related("course")
+            .order_by("rank")[:3]
+        )
+
+    saved_courses = SavedCourse.objects.filter(
+        student=request.user
+    )
+
+    recent_saved_courses = (
+        saved_courses
+        .select_related("course")
+        .order_by("-saved_at")[:3]
+    )
 
     context = {
-        'profile': profile,
-        'course_count': course_count,
-        'saved_count': saved_count,
-        'completed_assessments': completed_assessments,
+
+        "student_profile": student_profile,
+
+        "total_courses": Course.objects.count(),
+
+        "saved_courses_count": saved_courses.count(),
+
+        "completed_assessments": completed_attempts.count(),
+
+        "draft_attempt": draft_attempt,
+
+        "latest_attempt": latest_attempt,
+
+        "latest_recommendations": latest_recommendations,
+
+        "recent_saved_courses": recent_saved_courses,
+
     }
 
     return render(
         request,
-        'core/dashboard.html',
-        context
+        "core/dashboard.html",
+        context,
     )
 
 @admin_required
