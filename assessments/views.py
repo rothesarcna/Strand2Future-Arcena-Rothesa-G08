@@ -19,12 +19,7 @@ from .models import (
     AttemptAnswer
 )
 
-
-def check_student(user):
-    if user.is_staff:
-        raise PermissionDenied(
-            'This feature is available to students only.'
-        )
+from accounts.decorators import student_required
 
 
 def get_active_questions():
@@ -37,7 +32,7 @@ def get_active_questions():
 @require_http_methods(['GET', 'POST'])
 def assessment_start(request):
 
-    check_student(request.user)
+    
 
     questions = get_active_questions()
 
@@ -96,10 +91,10 @@ def assessment_start(request):
     )
 
 
-@login_required
+@student_required
 def assessment_take(request, attempt_id):
 
-    check_student(request.user)
+  
 
     attempt = get_object_or_404(
         AssessmentAttempt,
@@ -237,10 +232,10 @@ def assessment_take(request, attempt_id):
         context,
     )
 
-@login_required
+@student_required
 def assessment_history(request):
 
-    check_student(request.user)
+
 
     attempts = (
         AssessmentAttempt.objects
@@ -280,7 +275,6 @@ def assessment_history(request):
 @require_http_methods(["GET", "POST"])
 def assessment_delete(request, attempt_id):
 
-    check_student(request.user)
 
     attempt = get_object_or_404(
         AssessmentAttempt,
