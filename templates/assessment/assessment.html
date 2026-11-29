@@ -1,0 +1,133 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Take Assessment | Strand2Future
+{% endblock %}
+
+{% block content %}
+
+<div class="assessment-container">
+
+    <div class="assessment-heading">
+
+        <span class="assessment-label">
+            CAREER DISCOVERY
+        </span>
+
+        <h1>Discover Your Potential</h1>
+
+        <p>
+            Choose the answer that best describes you.
+        </p>
+
+    </div>
+
+    <div class="assessment-card">
+
+        <div class="assessment-progress-header">
+
+            <strong>Assessment Progress</strong>
+
+            <span>
+                {{ answered_count }} of
+                {{ total_questions }} answered
+            </span>
+
+        </div>
+
+        
+        <div class="assessment-progress-track">
+            <div
+                class="assessment-progress-fill"
+                data-progress="{{ progress }}"
+            ></div>
+        </div>
+
+        <script>
+            document.querySelectorAll('.assessment-progress-fill')
+                .forEach(function (bar) {
+                    const progress = Number(bar.dataset.progress) || 0;
+                    bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+                });
+        </script>
+
+
+        <p>{{ progress }}% completed</p>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            <div class="assessment-card question-card">
+
+                <span class="assessment-label">
+                    QUESTION {{ forloop.counter }}
+                    · {{ field.help_text }}
+                </span>
+
+                <h3>{{ field.label }}</h3>
+
+                {% for radio in field %}
+
+                    <label class="assessment-option">
+
+                        {{ radio.tag }}
+
+                        <span>
+                            {{ radio.choice_label }}
+                        </span>
+
+                    </label>
+
+                {% endfor %}
+
+                {% for error in field.errors %}
+
+                    <p class="assessment-error">
+                        {{ error }}
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="assessment-card">
+                No questions are available.
+            </div>
+
+        {% endfor %}
+
+        <div class="assessment-actions">
+
+            <a
+                href="{% url 'assessment_start' %}"
+                class="assessment-secondary-button"
+            >
+                Back
+            </a>
+
+            <button
+                type="submit"
+                name="action"
+                value="save"
+                class="assessment-button"
+            >
+                Save Progress
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

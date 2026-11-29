@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}Strand2Future{% endblock %}</title>
-
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,11 +55,19 @@
                     <span>Dashboard</span>
                 </a>
 
+                
                 <a href="{% url 'course_list' %}"
-                   class="nav-link {% if request.resolver_match.url_name == 'course_list' or request.resolver_match.url_name == 'course_detail' %}active{% endif %}">
+                class="nav-link {% if request.resolver_match.url_name == 'course_list' or request.resolver_match.url_name == 'course_detail' %}active{% endif %}">
                     <span class="nav-icon">▤</span>
                     <span>Course Catalog</span>
                 </a>
+
+                <a href="{% url 'assessment_start' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'assessment_start' or request.resolver_match.url_name == 'assessment_take' %}active{% endif %}">
+                    <span class="nav-icon">✦</span>
+                    <span>Career Assessment</span>
+                </a>
+
 
             {% endif %}
 
