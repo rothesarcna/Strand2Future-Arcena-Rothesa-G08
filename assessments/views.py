@@ -1,60 +1,56 @@
-from django.db.models import Count
-from django.views.decorators.http import require_http_methods
-
+from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import transaction
-
-from recommendations.services import generate_recommendations
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from django.db.models import Count
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_http_methods
+
+from accounts.decorators import student_required
+from recommendations.services import generate_recommendations
 
 from .forms import AssessmentForm
 from .models import (
     AssessmentQuestion,
     AssessmentAttempt,
-    AttemptAnswer
+    AttemptAnswer,
 )
-
-from accounts.decorators import student_required
 
 
 def get_active_questions():
     return AssessmentQuestion.objects.filter(
         is_active=True
-    ).order_by('order', 'id')
+    ).order_by("order", "id")
 
 
-@login_required(login_url='/accounts/login/')
-@require_http_methods(['GET', 'POST'])
+# ==========================================
+# START ASSESSMENT
+# ==========================================
+
+@student_required
+@require_http_methods(["GET", "POST"])
 def assessment_start(request):
-
-    
 
     questions = get_active_questions()
 
     existing_attempt = AssessmentAttempt.objects.filter(
         student=request.user,
-        is_completed=False
-    ).order_by('-started_at').first()
+        is_completed=False,
+    ).order_by("-started_at").first()
 
-    if request.method == 'POST':
+    if request.method == "POST":
 
         if existing_attempt:
             return redirect(
-                'assessment_take',
-                attempt_id=existing_attempt.id
+                "assessment_take",
+                attempt_id=existing_attempt.id,
             )
 
         if not questions.exists():
             messages.error(
                 request,
-                'No assessment questions are available yet.'
+                "No assessment questions are available yet.",
             )
-            return redirect('assessment_start')
+            return redirect("assessment_start")
 
         if any(
             question.options.count() < 2
@@ -62,10 +58,10 @@ def assessment_start(request):
         ):
             messages.error(
                 request,
-                'The assessment is not ready. '
-                'Please contact the administrator.'
+                "The assessment is not ready. "
+                "Please contact the administrator.",
             )
-            return redirect('assessment_start')
+            return redirect("assessment_start")
 
         attempt = AssessmentAttempt.objects.create(
             student=request.user
@@ -73,28 +69,31 @@ def assessment_start(request):
 
         messages.success(
             request,
-            'Your assessment has been started.'
+            "Your assessment has been started.",
         )
 
         return redirect(
-            'assessment_take',
-            attempt_id=attempt.id
+            "assessment_take",
+            attempt_id=attempt.id,
         )
 
     return render(
         request,
-        'assessment/start.html',
+        "assessment/start.html",
         {
-            'question_count': questions.count(),
-            'existing_attempt': existing_attempt
-        }
+            "question_count": questions.count(),
+            "existing_attempt": existing_attempt,
+        },
     )
 
 
-@student_required
-def assessment_take(request, attempt_id):
+# ==========================================
+# TAKE, SAVE, AND SUBMIT ASSESSMENT
+# ==========================================
 
-  
+@student_required
+@require_http_methods(["GET", "POST"])
+def assessment_take(request, attempt_id):
 
     attempt = get_object_or_404(
         AssessmentAttempt,
@@ -145,10 +144,8 @@ def assessment_take(request, attempt_id):
 
                     for question in questions:
 
-                        selected_option = (
-                            form.cleaned_data.get(
-                                f"question_{question.id}"
-                            )
+                        selected_option = form.cleaned_data.get(
+                            f"question_{question.id}"
                         )
 
                         if selected_option:
@@ -169,14 +166,13 @@ def assessment_take(request, attempt_id):
                             ).delete()
 
                     if is_submission:
-
                         generate_recommendations(attempt)
 
                 if is_submission:
 
                     messages.success(
                         request,
-                        "Assessment completed successfully!"
+                        "Assessment completed successfully!",
                     )
 
                     return redirect(
@@ -186,7 +182,7 @@ def assessment_take(request, attempt_id):
 
                 messages.success(
                     request,
-                    "Your assessment progress has been saved."
+                    "Your assessment progress has been saved.",
                 )
 
                 return redirect(
@@ -232,10 +228,14 @@ def assessment_take(request, attempt_id):
         context,
     )
 
+
+# ==========================================
+# ASSESSMENT HISTORY
+# ==========================================
+
 @student_required
+@require_http_methods(["GET"])
 def assessment_history(request):
-
-
 
     attempts = (
         AssessmentAttempt.objects
@@ -271,10 +271,13 @@ def assessment_history(request):
     )
 
 
-@login_required
+# ==========================================
+# DELETE ASSESSMENT
+# ==========================================
+
+@student_required
 @require_http_methods(["GET", "POST"])
 def assessment_delete(request, attempt_id):
-
 
     attempt = get_object_or_404(
         AssessmentAttempt,
@@ -288,7 +291,7 @@ def assessment_delete(request, attempt_id):
 
         messages.success(
             request,
-            "Assessment record deleted successfully."
+            "Assessment record deleted successfully.",
         )
 
         return redirect("assessment_history")
