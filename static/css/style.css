@@ -3543,3 +3543,32 @@ button {
     }
 
 }
+
+/* ==================================
+   STRAND2FUTURE BRAND LOGO
+=================================== */
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+}
+
+.sidebar-logo,
+.public-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-logo .brand-logo {
+    width: 42px;
+    height: 42px;
+}
+
+.public-logo .brand-logo {
+    width: 48px;
+    height: 48px;
+}
