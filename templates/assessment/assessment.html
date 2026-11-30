@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Take Assessment | Strand2Future
+{% endblock %}
+
+{% block content %}
+
+<div class="assessment-container">
+
+    <div class="assessment-heading">
+
+        <span class="assessment-label">
+            CAREER DISCOVERY
+        </span>
+
+        <h1>Discover Your Potential</h1>
+
+        <p>
+            Choose the answer that best describes you.
+        </p>
+
+    </div>
+
+    <!-- Assessment Progress -->
+
+    <div class="assessment-card">
+
+        <div class="assessment-progress-header">
+
+            <strong>Assessment Progress</strong>
+
+            <span id="progress-count">
+                {{ answered_count }} of
+                {{ total_questions }} answered
+            </span>
+
+        </div>
+
+        <div class="assessment-progress-track">
+
+            <div
+                id="progress-bar"
+                class="assessment-progress-fill"
+                data-progress="{{ progress }}"
+            ></div>
+
+        </div>
+
+        <p id="progress-text">
+            {{ progress }}% completed
+        </p>
+
+    </div>
+
+    <!-- Assessment Form -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- General Validation Errors -->
+
+        {% if form.non_field_errors %}
+
+            <div class="assessment-errors">
+                {{ form.non_field_errors }}
+            </div>
+
+        {% endif %}
+
+        <!-- Assessment Questions -->
+
+        {% for field in form %}
+
+            <div class="assessment-card question-card">
+
+                <span class="assessment-label">
+                    QUESTION {{ forloop.counter }}
+                    · {{ field.help_text }}
+                </span>
+
+                <h3>{{ field.label }}</h3>
+
+                {% for radio in field %}
+
+                    <label class="assessment-option">
+
+                        {{ radio.tag }}
+
+                        <span>
+                            {{ radio.choice_label }}
+                        </span>
+
+                    </label>
+
+                {% endfor %}
+
+                <!-- Question Validation Errors -->
+
+                {% for error in field.errors %}
+
+                    <p class="assessment-error">
+                        {{ error }}
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="assessment-card">
+                No questions are available.
+            </div>
+
+        {% endfor %}
+
+        <!-- Assessment Actions -->
+
+        <div class="assessment-actions">
+
+            <button
+                type="submit"
+                name="action"
+                value="save"
+                class="btn-secondary"
+                formnovalidate
+            >
+                Save Progress
+            </button>
+
+            <button
+                type="submit"
+                name="action"
+                value="submit"
+                class="btn-primary"
+            >
+                Submit Assessment
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- Dynamic Progress Tracking -->
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const radios = document.querySelectorAll(
+            '.question-card input[type="radio"]'
+        );
+
+        const progressBar = document.getElementById(
+            'progress-bar'
+        );
+
+        const progressCount = document.getElementById(
+            'progress-count'
+        );
+
+        const progressText = document.getElementById(
+            'progress-text'
+        );
+
+        const totalQuestions = new Set(
+            Array.from(radios).map(radio => radio.name)
+        ).size;
+
+        function updateProgress() {
+
+            const answeredQuestions = new Set(
+                Array.from(radios)
+                    .filter(radio => radio.checked)
+                    .map(radio => radio.name)
+            ).size;
+
+            const progress = totalQuestions
+                ? Math.round(
+                    (answeredQuestions / totalQuestions) * 100
+                )
+                : 0;
+
+            progressBar.style.width = progress + '%';
+
+            progressCount.textContent =
+                answeredQuestions + ' of ' +
+                totalQuestions + ' answered';
+
+            progressText.textContent =
+                progress + '% completed';
+
+        }
+
+        radios.forEach(function (radio) {
+
+            radio.addEventListener(
+                'change',
+                updateProgress
+            );
+
+        });
+
+        updateProgress();
+
+    });
+
+</script>
+
+{% endblock %}

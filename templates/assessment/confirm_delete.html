@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Delete Assessment | Strand2Future
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-container">
+
+    <div class="delete-card">
+
+        <div class="delete-icon">
+            !
+        </div>
+
+        <h1>Delete Assessment?</h1>
+
+        <p>
+            Are you sure you want to delete
+            this assessment record?
+        </p>
+
+        <div class="delete-record-details">
+
+            <strong>Career Assessment</strong>
+
+            <p>
+                Started on
+                {{ attempt.started_at|date:"F d, Y" }}
+            </p>
+
+            {% if attempt.is_completed %}
+
+                <span class="history-status completed">
+                    Completed
+                </span>
+
+            {% else %}
+
+                <span class="history-status in-progress">
+                    In Progress
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="delete-warning">
+
+            This will permanently delete your
+            assessment answers and associated
+            course recommendations.
+
+            This action cannot be undone.
+
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <a
+                    href="{% url 'assessment_history' %}"
+                    class="btn-secondary"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn-danger"
+                >
+                    Delete Assessment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

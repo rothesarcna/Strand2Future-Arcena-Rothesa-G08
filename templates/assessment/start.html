@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Career Assessment | Strand2Future
+{% endblock %}
+
+{% block content %}
+
+<div class="assessment-container">
+
+    <div class="assessment-heading">
+        <span class="assessment-label">
+            DISCOVER YOUR FUTURE
+        </span>
+
+        <h1>Career Assessment</h1>
+
+        <p>
+            Discover college courses that align with your
+            interests, skills, and career preferences.
+        </p>
+    </div>
+
+    <div class="assessment-card">
+
+        <h2>Find the right course for you</h2>
+
+        <p>
+            Answer the questions honestly. Your responses
+            will help Strand2Future identify suitable
+            college courses for your future.
+        </p>
+
+        <div class="assessment-info">
+
+            <div>
+                <strong>{{ question_count }}</strong>
+                <span>Questions</span>
+            </div>
+
+            <div>
+                <strong>Personalized</strong>
+                <span>Course Recommendations</span>
+            </div>
+
+            <div>
+                <strong>Self-paced</strong>
+                <span>Save and Resume</span>
+            </div>
+
+        </div>
+
+        {% if existing_attempt %}
+
+            <p>You have an unfinished assessment.</p>
+
+            <a
+                href="{% url 'assessment_take' existing_attempt.id %}"
+                class="assessment-button"
+            >
+                Resume Assessment
+            </a>
+
+        {% elif question_count %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="assessment-button"
+                >
+                    Start Assessment
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>
+                Assessment questions are not yet available.
+                Please check again later.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

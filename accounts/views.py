@@ -1,41 +1,81 @@
-
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.db import transaction
+
+from accounts.decorators import student_required
 
 from .forms import (
     StudentRegistrationForm,
     UserProfileForm,
-    StudentProfileForm
+    StudentProfileForm,
 )
+
 from .models import StudentProfile
 
 
+# ==========================================
+# ROLE-BASED REDIRECTION
+# ==========================================
+
+def redirect_by_role(user):
+
+    if user.is_staff:
+        return redirect('admin_dashboard')
+
+    return redirect('dashboard')
+
+
+# ==========================================
+# STUDENT REGISTRATION
+# ==========================================
+
 def register(request):
+
     if request.user.is_authenticated:
-        return redirect('dashboard')
+        return redirect_by_role(request.user)
 
     if request.method == 'POST':
+
         form = StudentRegistrationForm(request.POST)
 
         if form.is_valid():
+
             user = form.save()
+
             login(request, user)
-            messages.success(request, 'Your account was created successfully!')
-            return redirect('home')
+
+            messages.success(
+                request,
+                'Your account was created successfully!'
+            )
+
+            return redirect_by_role(user)
+
     else:
+
         form = StudentRegistrationForm()
 
-    return render(request, 'accounts/register.html', {'form': form})
+    return render(
+        request,
+        'accounts/register.html',
+        {'form': form}
+    )
 
+
+# ==========================================
+# LOGIN
+# ==========================================
 
 def student_login(request):
+
     if request.user.is_authenticated:
-        return redirect('dashboard')
+        return redirect_by_role(request.user)
 
     if request.method == 'POST':
+
         username = request.POST.get('username')
         password = request.POST.get('password')
 
@@ -46,28 +86,47 @@ def student_login(request):
         )
 
         if user is not None:
+
             login(request, user)
-            return redirect('home')
+
+            return redirect_by_role(user)
+
         else:
-            messages.error(request, 'Invalid username or password.')
 
-    return render(request, 'accounts/login.html')
+            messages.error(
+                request,
+                'Invalid username or password.'
+            )
 
+    return render(
+        request,
+        'accounts/login.html'
+    )
+
+
+# ==========================================
+# LOGOUT
+# ==========================================
 
 @login_required
+@require_POST
 def student_logout(request):
-    if request.method == 'POST':
-        logout(request)
-        return redirect('home')
+
+    logout(request)
 
     return redirect('home')
 
 
-@login_required
+# ==========================================
+# STUDENT PROFILE
+# ==========================================
+
+@student_required
 def profile(request):
 
-    student_profile = StudentProfile.objects.get(
-        user=request.user
+    student_profile = get_object_or_404(
+        StudentProfile,
+        user=request.user,
     )
 
     context = {
@@ -81,15 +140,21 @@ def profile(request):
     )
 
 
-@login_required
+# ==========================================
+# EDIT STUDENT PROFILE
+# ==========================================
+
+@student_required
 @transaction.atomic
 def edit_profile(request):
 
-    student_profile = StudentProfile.objects.get(
-        user=request.user
+    student_profile = get_object_or_404(
+        StudentProfile,
+        user=request.user,
     )
 
     if request.method == 'POST':
+
         user_form = UserProfileForm(
             request.POST,
             instance=request.user
@@ -100,7 +165,11 @@ def edit_profile(request):
             instance=student_profile
         )
 
-        if user_form.is_valid() and student_form.is_valid():
+        user_valid = user_form.is_valid()
+        student_valid = student_form.is_valid()
+
+        if user_valid and student_valid:
+
             user_form.save()
             student_form.save()
 
@@ -112,8 +181,14 @@ def edit_profile(request):
             return redirect('profile')
 
     else:
-        user_form = UserProfileForm(instance=request.user)
-        student_form = StudentProfileForm(instance=student_profile)
+
+        user_form = UserProfileForm(
+            instance=request.user
+        )
+
+        student_form = StudentProfileForm(
+            instance=student_profile
+        )
 
     context = {
         'user_form': user_form,

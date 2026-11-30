@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="results-container">
+
+    <div class="results-heading">
+
+        <span class="assessment-label">
+            YOUR CAREER PATH
+        </span>
+
+        <h1>Your Course Recommendations</h1>
+
+        <p>
+            Discover the college courses that align
+            with your interests, strengths, and preferences.
+        </p>
+
+    </div>
+
+    <div class="results-success">
+
+        <div class="results-success-icon">
+            ✓
+        </div>
+
+        <div>
+            <h3>Assessment Completed!</h3>
+
+            <p>
+                Completed on
+                {{ attempt.completed_at|date:"F d, Y" }}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="results-section-heading">
+
+        <h2>Your Top Recommended Courses</h2>
+
+        <p>
+            Ranked according to your assessment scores.
+        </p>
+
+    </div>
+
+    <div class="recommendation-list">
+
+        {% for recommendation in recommendations %}
+
+        <article class="recommendation-card
+            {% if recommendation.rank == 1 %}
+                recommendation-first
+            {% endif %}">
+
+            <div class="recommendation-top">
+
+                <span class="recommendation-rank">
+                    #{{ recommendation.rank }}
+                </span>
+
+                {% if recommendation.rank == 1 %}
+
+                    <span class="recommendation-badge">
+                        Top Recommendation
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <h2>
+                {{ recommendation.course.name }}
+            </h2>
+
+            <p class="recommendation-abbreviation">
+                {{ recommendation.course.abbreviation }}
+            </p>
+
+            <div class="recommendation-score">
+
+                <span>Assessment Score</span>
+
+                <strong>
+                    {{ recommendation.score }} points
+                </strong>
+
+            </div>
+
+            <p class="recommendation-description">
+                {{ recommendation.explanation }}
+            </p>
+
+            <p class="recommendation-description">
+                {{ recommendation.course.description|truncatewords:35 }}
+            </p>
+
+            <div class="saved-course-actions">
+
+        <a href="{% url 'course_detail' recommendation.course.id %}"
+            class="btn-primary">
+
+                Explore Course
+
+            </a>
+
+            {% if recommendation.course.id in saved_course_ids %}
+
+                <form method="POST"
+                    action="{% url 'remove_saved_course' recommendation.course.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                        name="next"
+                        value="{{ request.path }}">
+
+                    <button type="submit"
+                            class="btn-secondary">
+
+                        ♥ Saved
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <form method="POST"
+                    action="{% url 'save_course' recommendation.course.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                        name="next"
+                        value="{{ request.path }}">
+
+                    <button type="submit"
+                            class="btn-secondary">
+
+                        ♡ Save Course
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="assessment-card">
+
+            <h3>No recommendations available</h3>
+
+            <p>
+                Your assessment results could not be displayed.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="results-disclaimer">
+
+        <strong>Remember</strong>
+
+        <p>
+            These recommendations are intended to guide your
+            course exploration. They do not determine which
+            course you must pursue. Consider your personal
+            goals, interests, and academic opportunities
+            before making a decision.
+        </p>
+
+    </div>
+
+    <div class="assessment-actions">
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="btn-secondary"
+        >
+            Back to Dashboard
+        </a>
+
+        <a
+            href="{% url 'assessment_history' %}"
+            class="btn-secondary"
+        >
+            Assessment History
+        </a>
+
+        <a
+            href="{% url 'assessment_start' %}"
+            class="btn-primary"
+        >
+            Take Another Assessment
+        </a>
+
+    </div>
+{% endblock %}
