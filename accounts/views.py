@@ -1,8 +1,16 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import (
+    render,
+    redirect,
+    get_object_or_404,
+)
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import (
+    require_POST,
+    require_safe,
+    require_http_methods,
+)
 from django.db import transaction
 
 from accounts.decorators import student_required
@@ -23,36 +31,43 @@ from .models import StudentProfile
 def redirect_by_role(user):
 
     if user.is_staff:
-        return redirect('admin_dashboard')
+        return redirect("admin_dashboard")
 
-    return redirect('dashboard')
+    return redirect("dashboard")
 
 
 # ==========================================
 # STUDENT REGISTRATION
 # ==========================================
 
+@require_http_methods(["GET", "POST"])
 def register(request):
 
     if request.user.is_authenticated:
         return redirect_by_role(request.user)
 
-    if request.method == 'POST':
+    if request.method == "POST":
 
         form = StudentRegistrationForm(request.POST)
 
         if form.is_valid():
 
-            user = form.save()
+            with transaction.atomic():
+                user = form.save()
 
             login(request, user)
 
             messages.success(
                 request,
-                'Your account was created successfully!'
+                "Your account was created successfully!"
             )
 
             return redirect_by_role(user)
+
+        messages.error(
+            request,
+            "Please correct the registration errors."
+        )
 
     else:
 
@@ -60,8 +75,8 @@ def register(request):
 
     return render(
         request,
-        'accounts/register.html',
-        {'form': form}
+        "accounts/register.html",
+        {"form": form},
     )
 
 
@@ -69,38 +84,51 @@ def register(request):
 # LOGIN
 # ==========================================
 
+@require_http_methods(["GET", "POST"])
 def student_login(request):
 
     if request.user.is_authenticated:
         return redirect_by_role(request.user)
 
-    if request.method == 'POST':
+    if request.method == "POST":
 
-        username = request.POST.get('username')
-        password = request.POST.get('password')
+        username = request.POST.get(
+            "username", ""
+        ).strip()
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
+        password = request.POST.get(
+            "password", ""
         )
 
-        if user is not None:
-
-            login(request, user)
-
-            return redirect_by_role(user)
-
-        else:
+        if not username or not password:
 
             messages.error(
                 request,
-                'Invalid username or password.'
+                "Username and password are required."
+            )
+
+        else:
+
+            user = authenticate(
+                request,
+                username=username,
+                password=password,
+            )
+
+            if user is not None and user.is_active:
+
+                login(request, user)
+
+                return redirect_by_role(user)
+
+            messages.error(
+                request,
+                "Invalid username or password."
             )
 
     return render(
         request,
-        'accounts/login.html'
+        "accounts/login.html",
     )
 
 
@@ -114,7 +142,12 @@ def student_logout(request):
 
     logout(request)
 
-    return redirect('home')
+    messages.success(
+        request,
+        "You have been logged out successfully."
+    )
+
+    return redirect("home")
 
 
 # ==========================================
@@ -122,6 +155,7 @@ def student_logout(request):
 # ==========================================
 
 @student_required
+@require_safe
 def profile(request):
 
     student_profile = get_object_or_404(
@@ -130,13 +164,13 @@ def profile(request):
     )
 
     context = {
-        'student_profile': student_profile,
+        "student_profile": student_profile,
     }
 
     return render(
         request,
-        'accounts/profile.html',
-        context
+        "accounts/profile.html",
+        context,
     )
 
 
@@ -145,6 +179,7 @@ def profile(request):
 # ==========================================
 
 @student_required
+@require_http_methods(["GET", "POST"])
 @transaction.atomic
 def edit_profile(request):
 
@@ -153,16 +188,16 @@ def edit_profile(request):
         user=request.user,
     )
 
-    if request.method == 'POST':
+    if request.method == "POST":
 
         user_form = UserProfileForm(
             request.POST,
-            instance=request.user
+            instance=request.user,
         )
 
         student_form = StudentProfileForm(
             request.POST,
-            instance=student_profile
+            instance=student_profile,
         )
 
         user_valid = user_form.is_valid()
@@ -175,28 +210,33 @@ def edit_profile(request):
 
             messages.success(
                 request,
-                'Your profile was updated successfully!'
+                "Your profile was updated successfully!"
             )
 
-            return redirect('profile')
+            return redirect("profile")
+
+        messages.error(
+            request,
+            "Please correct the profile validation errors."
+        )
 
     else:
 
         user_form = UserProfileForm(
-            instance=request.user
+            instance=request.user,
         )
 
         student_form = StudentProfileForm(
-            instance=student_profile
+            instance=student_profile,
         )
 
     context = {
-        'user_form': user_form,
-        'student_form': student_form,
+        "user_form": user_form,
+        "student_form": student_form,
     }
 
     return render(
         request,
-        'accounts/edit_profile.html',
-        context
+        "accounts/edit_profile.html",
+        context,
     )

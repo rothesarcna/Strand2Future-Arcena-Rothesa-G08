@@ -4,8 +4,13 @@ from django.shortcuts import (
     render,
     redirect,
 )
-from django.views.decorators.http import require_POST
-from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import (
+    require_POST,
+    require_safe,
+)
+from django.utils.http import (
+    url_has_allowed_host_and_scheme,
+)
 
 from accounts.decorators import student_required
 from assessments.models import AssessmentAttempt
@@ -19,6 +24,7 @@ from .models import Recommendation, SavedCourse
 # ==========================================
 
 @student_required
+@require_safe
 def assessment_results(request, attempt_id):
 
     attempt = get_object_or_404(
@@ -59,6 +65,7 @@ def assessment_results(request, attempt_id):
 # ==========================================
 
 @student_required
+@require_safe
 def saved_courses(request):
 
     courses = (
@@ -138,6 +145,13 @@ def remove_saved_course(request, course_id):
         messages.success(
             request,
             f"{course.name} was removed from your saved courses."
+        )
+
+    else:
+
+        messages.info(
+            request,
+            "This course is not in your saved courses."
         )
 
     return redirect_after_action(request)

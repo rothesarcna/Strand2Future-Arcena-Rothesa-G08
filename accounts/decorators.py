@@ -10,9 +10,15 @@ def student_required(view_func):
     @wraps(view_func)
     def wrapper(request, *args, **kwargs):
 
-        if request.user.is_staff or request.user.is_superuser:
+        user = request.user
+
+        if (
+            not user.is_active
+            or user.is_staff
+            or user.is_superuser
+        ):
             raise PermissionDenied(
-                "This feature is only available to students."
+                "Student access is required."
             )
 
         return view_func(request, *args, **kwargs)
@@ -26,7 +32,9 @@ def admin_required(view_func):
     @wraps(view_func)
     def wrapper(request, *args, **kwargs):
 
-        if not request.user.is_staff:
+        user = request.user
+
+        if not user.is_active or not user.is_staff:
             raise PermissionDenied(
                 "Administrator access is required."
             )
