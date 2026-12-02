@@ -4,11 +4,13 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
+from assessments.configuration import get_assessment_signature
 from assessments.models import (
     AssessmentAttempt,
     AssessmentQuestion,
     OptionCourseScore,
 )
+
 from .models import Recommendation
 
 
@@ -22,6 +24,17 @@ def generate_recommendations(attempt):
     if attempt.is_completed:
         return attempt.recommendations.all()
 
+    current_signature = get_assessment_signature()
+
+    if (
+        attempt.configuration_signature
+        and attempt.configuration_signature != current_signature
+    ):
+        raise ValidationError(
+            "The assessment configuration has changed. "
+            "Please start a new assessment."
+        )
+
     questions = AssessmentQuestion.objects.filter(
         is_active=True
     )
@@ -33,7 +46,10 @@ def generate_recommendations(attempt):
     answers = list(
         attempt.answers.filter(
             question_id__in=question_ids
-        ).select_related("selected_option", "question")
+        ).select_related(
+            "selected_option",
+            "question",
+        )
     )
 
     answered_ids = {
@@ -51,7 +67,11 @@ def generate_recommendations(attempt):
         )
 
     for answer in answers:
-        if answer.selected_option.question_id != answer.question_id:
+
+        if (
+            answer.selected_option.question_id
+            != answer.question_id
+        ):
             raise ValidationError(
                 "An invalid answer was selected."
             )
@@ -102,7 +122,8 @@ def generate_recommendations(attempt):
     recommendations = []
 
     for rank, course_id in enumerate(
-        ranked_courses[:3], start=1
+        ranked_courses[:3],
+        start=1,
     ):
 
         course = courses[course_id]
@@ -123,11 +144,20 @@ def generate_recommendations(attempt):
 
         recommendations.append(recommendation)
 
+    if get_assessment_signature() != current_signature:
+        raise ValidationError(
+            "The assessment configuration changed "
+            "during recommendation generation. "
+            "Please start a new assessment."
+        )
+
+    attempt.configuration_signature = current_signature
     attempt.is_completed = True
     attempt.completed_at = timezone.now()
 
     attempt.save(
         update_fields=[
+            "configuration_signature",
             "is_completed",
             "completed_at",
         ]
