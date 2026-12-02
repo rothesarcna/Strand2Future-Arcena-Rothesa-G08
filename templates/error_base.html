@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Strand2Future{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f8f6;
+            font-family: Arial, sans-serif;
+            color: #173d32;
+            padding: 24px;
+        }
+
+        .error-card {
+            width: 100%;
+            max-width: 540px;
+            padding: 48px 32px;
+            background: #ffffff;
+            border: 1px solid #dce8e1;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #087f5b;
+        }
+
+        .error-code {
+            font-size: 88px;
+            font-weight: 800;
+            color: #087f5b;
+            margin: 30px 0 10px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 12px 0;
+        }
+
+        p {
+            color: #64746d;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 26px;
+            border-radius: 8px;
+            background: #087f5b;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .home-button:hover {
+            background: #066649;
+        }
+
+        .footer {
+            margin-top: 32px;
+            font-size: 12px;
+            color: #84938b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="error-card">
+
+        <div class="brand">Strand2Future</div>
+
+        <div class="error-code">
+            {% block error_code %}{% endblock %}
+        </div>
+
+        <h1>{% block heading %}{% endblock %}</h1>
+
+        <p>{% block description %}{% endblock %}</p>
+
+        <a href="/" class="home-button">
+            Return to Home
+        </a>
+
+        <div class="footer">
+            Choose Your Course. Plan Your Future.
+        </div>
+
+    </main>
+
+</body>
+</html>
