@@ -1,14 +1,11 @@
-
 from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
-
-from accounts.models import StudentProfile
-from recommendations.models import SavedCourse
-from assessments.models import AssessmentAttempt
-
 from django.contrib.auth import get_user_model
-from django.core.exceptions import PermissionDenied
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count, Q
+from django.views.decorators.http import require_safe
+
+from accounts.decorators import admin_required
+from accounts.models import StudentProfile
 
 from courses.models import Course, Career, Skill
 
@@ -24,26 +21,21 @@ from recommendations.models import (
     SavedCourse,
 )
 
-from accounts.decorators import admin_required
 
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
-
-
-from recommendations.models import Recommendation, SavedCourse
-
+@require_safe
 def home(request):
-    if request.user.is_authenticated:
-        return redirect('dashboard')
 
-    return render(request, 'core/home.html')
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
+    return render(request, "core/home.html")
 
 
 @login_required
+@require_safe
 def dashboard(request):
 
     if request.user.is_staff:
-
         return redirect("admin_dashboard")
 
     student_profile = StudentProfile.objects.filter(
@@ -88,23 +80,14 @@ def dashboard(request):
     )
 
     context = {
-
         "student_profile": student_profile,
-
         "total_courses": Course.objects.count(),
-
         "saved_courses_count": saved_courses.count(),
-
         "completed_assessments": completed_attempts.count(),
-
         "draft_attempt": draft_attempt,
-
         "latest_attempt": latest_attempt,
-
         "latest_recommendations": latest_recommendations,
-
         "recent_saved_courses": recent_saved_courses,
-
     }
 
     return render(
@@ -113,15 +96,32 @@ def dashboard(request):
         context,
     )
 
+
 @admin_required
+@require_safe
 def admin_dashboard(request):
 
-    if not request.user.is_staff:
-        raise PermissionDenied(
-            "Administrator access is required."
-        )
-
     User = get_user_model()
+
+    question_counts = AssessmentQuestion.objects.aggregate(
+        total=Count("id"),
+        active=Count(
+            "id",
+            filter=Q(is_active=True),
+        ),
+    )
+
+    assessment_counts = AssessmentAttempt.objects.aggregate(
+        total=Count("id"),
+        completed=Count(
+            "id",
+            filter=Q(is_completed=True),
+        ),
+        drafts=Count(
+            "id",
+            filter=Q(is_completed=False),
+        ),
+    )
 
     context = {
 
@@ -136,25 +136,19 @@ def admin_dashboard(request):
 
         "total_skills": Skill.objects.count(),
 
-        "total_questions": AssessmentQuestion.objects.count(),
+        "total_questions": question_counts["total"],
 
-        "active_questions": AssessmentQuestion.objects.filter(
-            is_active=True,
-        ).count(),
+        "active_questions": question_counts["active"],
 
         "total_options": QuestionOption.objects.count(),
 
         "total_scoring_rules": OptionCourseScore.objects.count(),
 
-        "total_assessments": AssessmentAttempt.objects.count(),
+        "total_assessments": assessment_counts["total"],
 
-        "completed_assessments": AssessmentAttempt.objects.filter(
-            is_completed=True,
-        ).count(),
+        "completed_assessments": assessment_counts["completed"],
 
-        "draft_assessments": AssessmentAttempt.objects.filter(
-            is_completed=False,
-        ).count(),
+        "draft_assessments": assessment_counts["drafts"],
 
         "total_recommendations": Recommendation.objects.count(),
 
@@ -172,4 +166,4 @@ def admin_dashboard(request):
         request,
         "core/admin_dashboard.html",
         context,
-    )   
+    )

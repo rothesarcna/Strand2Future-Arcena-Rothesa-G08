@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -75,6 +76,31 @@ class AssessmentAttempt(models.Model):
         editable=False,
     )
 
+    def clean(self):
+        super().clean()
+
+        if self.is_completed and self.completed_at is None:
+            raise ValidationError({
+                "completed_at":
+                    "Completed assessments require a completion date."
+            })
+
+        if not self.is_completed and self.completed_at is not None:
+            raise ValidationError({
+                "completed_at":
+                    "Unfinished assessments cannot have a completion date."
+            })
+
+        if (
+            self.started_at
+            and self.completed_at
+            and self.completed_at < self.started_at
+        ):
+            raise ValidationError({
+                "completed_at":
+                    "Completion cannot occur before the assessment starts."
+            })
+
     def __str__(self):
         return f"{self.student.username} - Attempt {self.id}"
 
@@ -103,6 +129,22 @@ class AttemptAnswer(models.Model):
                 name="unique_attempt_question",
             )
         ]
+
+    def clean(self):
+        super().clean()
+
+        if self.question_id and self.selected_option_id:
+
+            valid_option = QuestionOption.objects.filter(
+                pk=self.selected_option_id,
+                question_id=self.question_id,
+            ).exists()
+
+            if not valid_option:
+                raise ValidationError({
+                    "selected_option":
+                        "The selected option must belong to the question."
+                })
 
     def __str__(self):
         return f"{self.attempt} - {self.question}"
