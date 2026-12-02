@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Count
@@ -8,11 +9,19 @@ from django.views.decorators.http import require_http_methods
 from accounts.decorators import student_required
 from recommendations.services import generate_recommendations
 
+from .configuration import get_assessment_signature
 from .forms import AssessmentForm
 from .models import (
     AssessmentQuestion,
     AssessmentAttempt,
     AttemptAnswer,
+)
+
+
+CONFIGURATION_CHANGED_MESSAGE = (
+    "The assessment configuration has changed. "
+    "Please delete your outdated draft from Assessment History "
+    "and start a new assessment."
 )
 
 
@@ -39,33 +48,45 @@ def assessment_start(request):
 
     if request.method == "POST":
 
-        if existing_attempt:
-            return redirect(
-                "assessment_take",
-                attempt_id=existing_attempt.id,
+        with transaction.atomic():
+
+            get_user_model().objects.select_for_update().get(
+                pk=request.user.pk
             )
 
-        if not questions.exists():
-            messages.error(
-                request,
-                "No assessment questions are available yet.",
-            )
-            return redirect("assessment_start")
+            existing_attempt = AssessmentAttempt.objects.filter(
+                student=request.user,
+                is_completed=False,
+            ).order_by("-started_at").first()
 
-        if any(
-            question.options.count() < 2
-            for question in questions
-        ):
-            messages.error(
-                request,
-                "The assessment is not ready. "
-                "Please contact the administrator.",
-            )
-            return redirect("assessment_start")
+            if existing_attempt:
+                return redirect(
+                    "assessment_take",
+                    attempt_id=existing_attempt.id,
+                )
 
-        attempt = AssessmentAttempt.objects.create(
-            student=request.user
-        )
+            if not questions.exists():
+                messages.error(
+                    request,
+                    "No assessment questions are available yet.",
+                )
+                return redirect("assessment_start")
+
+            if any(
+                question.options.count() < 2
+                for question in questions
+            ):
+                messages.error(
+                    request,
+                    "The assessment is not ready. "
+                    "Please contact the administrator.",
+                )
+                return redirect("assessment_start")
+
+            attempt = AssessmentAttempt.objects.create(
+                student=request.user,
+                configuration_signature=get_assessment_signature(),
+            )
 
         messages.success(
             request,
@@ -107,11 +128,34 @@ def assessment_take(request, attempt_id):
             attempt_id=attempt.id,
         )
 
+    current_signature = get_assessment_signature()
+
+    if (
+        attempt.configuration_signature
+        and attempt.configuration_signature != current_signature
+    ):
+        messages.error(
+            request,
+            CONFIGURATION_CHANGED_MESSAGE,
+        )
+        return redirect("assessment_history")
+
     questions = get_active_questions()
 
     if request.method == "POST":
 
         action = request.POST.get("action", "save")
+
+        if action not in ("save", "submit"):
+            messages.error(
+                request,
+                "Invalid assessment action.",
+            )
+            return redirect(
+                "assessment_take",
+                attempt_id=attempt.id,
+            )
+
         is_submission = action == "submit"
 
         form = AssessmentForm(
@@ -127,19 +171,42 @@ def assessment_take(request, attempt_id):
 
                 with transaction.atomic():
 
-                    attempt = (
-                        AssessmentAttempt.objects
-                        .select_for_update()
-                        .get(
-                            id=attempt.id,
-                            student=request.user,
-                        )
+                    attempt = get_object_or_404(
+                        AssessmentAttempt.objects.select_for_update(),
+                        id=attempt.id,
+                        student=request.user,
                     )
 
                     if attempt.is_completed:
                         return redirect(
                             "assessment_results",
                             attempt_id=attempt.id,
+                        )
+
+                    latest_signature = get_assessment_signature()
+
+                    if latest_signature != current_signature:
+                        raise ValidationError(
+                            CONFIGURATION_CHANGED_MESSAGE
+                        )
+
+                    if (
+                        attempt.configuration_signature
+                        and attempt.configuration_signature
+                        != latest_signature
+                    ):
+                        raise ValidationError(
+                            CONFIGURATION_CHANGED_MESSAGE
+                        )
+
+                    if not attempt.configuration_signature:
+                        attempt.configuration_signature = (
+                            latest_signature
+                        )
+                        attempt.save(
+                            update_fields=[
+                                "configuration_signature"
+                            ]
                         )
 
                     for question in questions:
@@ -168,6 +235,14 @@ def assessment_take(request, attempt_id):
                     if is_submission:
                         generate_recommendations(attempt)
 
+                    if (
+                        get_assessment_signature()
+                        != latest_signature
+                    ):
+                        raise ValidationError(
+                            CONFIGURATION_CHANGED_MESSAGE
+                        )
+
                 if is_submission:
 
                     messages.success(
@@ -193,6 +268,20 @@ def assessment_take(request, attempt_id):
             except ValidationError as error:
 
                 form.add_error(None, error)
+
+                messages.error(
+                    request,
+                    "The assessment could not be saved. "
+                    "Please review the errors below.",
+                )
+
+        else:
+
+            messages.error(
+                request,
+                "Please correct the assessment errors "
+                "before continuing.",
+            )
 
     else:
 
@@ -287,7 +376,15 @@ def assessment_delete(request, attempt_id):
 
     if request.method == "POST":
 
-        attempt.delete()
+        with transaction.atomic():
+
+            attempt = get_object_or_404(
+                AssessmentAttempt.objects.select_for_update(),
+                id=attempt_id,
+                student=request.user,
+            )
+
+            attempt.delete()
 
         messages.success(
             request,

@@ -544,3 +544,235 @@ class AssessmentTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 403)        
+
+        # ==========================================
+    # PD3 HARDENING REGRESSION TESTS
+    # ==========================================
+
+    def create_signed_attempt(self):
+        from .configuration import get_assessment_signature
+
+        return AssessmentAttempt.objects.create(
+            student=self.student,
+            configuration_signature=get_assessment_signature(),
+        )
+
+    def test_pd3_new_attempt_has_configuration_signature(self):
+
+        from .configuration import get_assessment_signature
+
+        response = self.client.post(
+            reverse("assessment_start")
+        )
+
+        attempt = AssessmentAttempt.objects.get(
+            student=self.student
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.assertEqual(
+            attempt.configuration_signature,
+            get_assessment_signature(),
+        )
+
+        self.assertEqual(
+            len(attempt.configuration_signature),
+            64,
+        )
+
+    def test_pd3_question_change_blocks_draft(self):
+
+        attempt = self.create_signed_attempt()
+
+        self.question1.question_text = "Updated question"
+        self.question1.save()
+
+        response = self.client.get(
+            reverse(
+                "assessment_take",
+                args=[attempt.id],
+            )
+        )
+
+        self.assertRedirects(
+            response,
+            reverse("assessment_history"),
+        )
+
+        attempt.refresh_from_db()
+
+        self.assertFalse(attempt.is_completed)
+
+    def test_pd3_option_change_blocks_submission(self):
+
+        attempt = self.create_signed_attempt()
+
+        self.option1.option_text = "Updated option"
+        self.option1.save()
+
+        response = self.client.post(
+            reverse(
+                "assessment_take",
+                args=[attempt.id],
+            ),
+            self.complete_answers(),
+        )
+
+        self.assertRedirects(
+            response,
+            reverse("assessment_history"),
+        )
+
+        attempt.refresh_from_db()
+
+        self.assertFalse(attempt.is_completed)
+        self.assertEqual(attempt.answers.count(), 0)
+        self.assertEqual(attempt.recommendations.count(), 0)
+
+    def test_pd3_scoring_change_blocks_submission(self):
+
+        attempt = self.create_signed_attempt()
+
+        rule = OptionCourseScore.objects.filter(
+            option=self.option1
+        ).first()
+
+        rule.score += 1
+        rule.save()
+
+        response = self.client.post(
+            reverse(
+                "assessment_take",
+                args=[attempt.id],
+            ),
+            self.complete_answers(),
+        )
+
+        self.assertRedirects(
+            response,
+            reverse("assessment_history"),
+        )
+
+        attempt.refresh_from_db()
+
+        self.assertFalse(attempt.is_completed)
+        self.assertEqual(attempt.recommendations.count(), 0)
+
+    def test_pd3_invalid_action_does_not_save_answers(self):
+
+        attempt = self.create_signed_attempt()
+
+        response = self.client.post(
+            reverse(
+                "assessment_take",
+                args=[attempt.id],
+            ),
+            {
+                f"question_{self.question1.id}": self.option1.id,
+                "action": "invalid_action",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(attempt.answers.count(), 0)
+
+        attempt.refresh_from_db()
+
+        self.assertFalse(attempt.is_completed)
+
+    def test_pd3_referenced_question_cannot_be_deleted(self):
+
+        from django.db.models.deletion import ProtectedError
+
+        attempt = self.create_signed_attempt()
+
+        AttemptAnswer.objects.create(
+            attempt=attempt,
+            question=self.question1,
+            selected_option=self.option1,
+        )
+
+        with self.assertRaises(ProtectedError):
+            self.question1.delete()
+
+        self.assertTrue(
+            AssessmentQuestion.objects.filter(
+                pk=self.question1.pk
+            ).exists()
+        )
+
+    def test_pd3_referenced_option_cannot_be_deleted(self):
+
+        from django.db.models.deletion import ProtectedError
+
+        attempt = self.create_signed_attempt()
+
+        AttemptAnswer.objects.create(
+            attempt=attempt,
+            question=self.question1,
+            selected_option=self.option1,
+        )
+
+        with self.assertRaises(ProtectedError):
+            self.option1.delete()
+
+        self.assertTrue(
+            QuestionOption.objects.filter(
+                pk=self.option1.pk
+            ).exists()
+        )
+
+    def test_pd3_duplicate_submission_preserves_results(self):
+
+        attempt = self.create_signed_attempt()
+
+        url = reverse(
+            "assessment_take",
+            args=[attempt.id],
+        )
+
+        self.client.post(
+            url,
+            self.complete_answers(),
+        )
+
+        attempt.refresh_from_db()
+
+        self.assertTrue(attempt.is_completed)
+
+        original_completed_at = attempt.completed_at
+
+        original_results = list(
+            attempt.recommendations.order_by("rank").values_list(
+                "id",
+                "course_id",
+                "score",
+                "rank",
+            )
+        )
+
+        response = self.client.post(
+            url,
+            self.complete_answers(),
+        )
+
+        attempt.refresh_from_db()
+
+        current_results = list(
+            attempt.recommendations.order_by("rank").values_list(
+                "id",
+                "course_id",
+                "score",
+                "rank",
+            )
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(len(current_results), 3)
+        self.assertEqual(original_results, current_results)
+
+        self.assertEqual(
+            original_completed_at,
+            attempt.completed_at,
+        )

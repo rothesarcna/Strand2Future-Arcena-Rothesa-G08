@@ -3572,3 +3572,27 @@ button {
     width: 48px;
     height: 48px;
 }
+
+/* PD3 - Assessment recommendation notice */
+
+.assessment-notice {
+    padding: 18px 20px;
+    margin: 20px 0;
+    border: 1px solid #d1e5dc;
+    border-left: 4px solid #087f5b;
+    border-radius: 8px;
+    background: #f0f8f4;
+    color: #285c49;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.assessment-notice strong {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.assessment-notice p {
+    margin: 0;
+}
