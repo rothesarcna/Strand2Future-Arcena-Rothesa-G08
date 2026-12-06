@@ -235,92 +235,47 @@
          CAREERS AND RELATED SKILLS
     =================================== -->
 
-    <div class="detail-info-grid">
-
-        <!-- CAREER OPPORTUNITIES -->
-
-        <section class="detail-section">
-
+    <div class="detail-info-grid course-content-grid">
+        <section class="detail-section" aria-labelledby="career-heading">
             <div class="detail-section-heading">
-
                 <div>
-
-                    <span class="section-label">
-                        CAREER PATH
-                    </span>
-
-                    <h2>Career Opportunities</h2>
-
+                    <span class="section-label">CAREER PATH</span>
+                    <h2 id="career-heading">Career Opportunities</h2>
+                    <p>Explore possible roles related to this degree.</p>
                 </div>
-
             </div>
-
-            <div class="detail-tags">
-
+            <ul class="course-content-list">
                 {% for career in course.careers.all %}
-
-                    <span class="detail-tag">
-
-                        <span>↗</span>
-
-                        {{ career.title }}
-
-                    </span>
-
+                    <li class="course-content-item">
+                        <h3>{{ career.title }}</h3>
+                        <p>{{ career.description|default:"Description not available yet." }}</p>
+                    </li>
                 {% empty %}
-
-                    <p class="empty-message">
-                        Career information is not available yet.
-                    </p>
-
+                    <li class="empty-message">Career information is not available yet.</li>
                 {% endfor %}
-
-            </div>
-
+            </ul>
+            <p class="course-content-note">Career paths are illustrative, not guaranteed employment. Some roles require additional training, experience or professional licensure.</p>
         </section>
-
-        <!-- RELATED SKILLS -->
-
-        <section class="detail-section">
-
+        <section class="detail-section" aria-labelledby="skill-heading">
             <div class="detail-section-heading">
-
                 <div>
-
-                    <span class="section-label">
-                        SKILLS DEVELOPMENT
-                    </span>
-
-                    <h2>Related Skills</h2>
-
+                    <span class="section-label">SKILLS DEVELOPMENT</span>
+                    <h2 id="skill-heading">Related Skills</h2>
+                    <p>Understand skills you may develop and apply.</p>
                 </div>
-
             </div>
-
-            <div class="detail-tags">
-
+            <ul class="course-content-list">
                 {% for skill in course.skills.all %}
-
-                    <span class="detail-tag">
-
-                        <span>✓</span>
-
-                        {{ skill.name }}
-
-                    </span>
-
+                    <li class="course-content-item">
+                        <h3>{{ skill.name }}</h3>
+                        <p>{{ skill.description|default:"Description not available yet." }}</p>
+                    </li>
                 {% empty %}
-
-                    <p class="empty-message">
-                        Skill information is not available yet.
-                    </p>
-
+                    <li class="empty-message">Skill information is not available yet.</li>
                 {% endfor %}
-
-            </div>
-
+            </ul>
+            <p class="course-content-note">These are degree-related skills, not a ranking of current labor-market demand.</p>
         </section>
-
     </div>
 
     <!-- ==================================
