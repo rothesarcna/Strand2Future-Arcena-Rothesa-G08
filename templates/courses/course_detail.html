@@ -26,7 +26,7 @@
          COURSE HERO CARD
     =================================== -->
 
-    <section class="course-hero-card">
+    <section class="course-hero-card" data-art="{{ course.abbreviation|lower }}">
 
         <div class="course-hero-content">
 
@@ -121,7 +121,7 @@
 
         </div>
 
-        <div class="course-hero-icon">🎓</div>
+        <div class="course-hero-icon" aria-hidden="true"></div>
 
     </section>
 
