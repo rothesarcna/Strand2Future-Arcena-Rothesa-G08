@@ -21,6 +21,7 @@ class QuestionOptionInline(admin.TabularInline):
     formset = QuestionOptionFormSet
 
     model = QuestionOption
+    min_num = 2
     extra = 0
     can_delete = False
 
@@ -213,3 +214,4 @@ class AttemptAnswerAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
