@@ -35,6 +35,7 @@
             </span>
 
             <h1>{{ course.name }}</h1>
+            {% if not course.is_active %}<p class="course-content-note">Inactive course — retained for reference.</p>{% endif %}
 
             {% if course.abbreviation %}
 
@@ -68,6 +69,7 @@
 
                 <div class="course-bookmark-actions">
 
+                    {% if is_saved or course.is_active %}
                     <form method="POST"
                           action="{% if is_saved %}{% url 'remove_saved_course' course.id %}{% else %}{% url 'save_course' course.id %}{% endif %}">
 
@@ -101,6 +103,7 @@
                         {% endif %}
 
                     </form>
+                    {% endif %}
 
                     <a href="{% url 'study_guide_detail' course.id %}" class="btn-secondary">Explore Study Guide</a>
 
@@ -142,7 +145,7 @@
                 <h2>Curriculum and Subjects</h2>
 
                 <p>
-                    Explore the subjects included in this course.
+                    Explore representative subjects by year and semester. Subject codes, credit units and placements are illustrative, not an official institutional curriculum.
                 </p>
 
             </div>
@@ -163,7 +166,10 @@
 
                     <h3>Year {{ year.grouper }}</h3>
 
-                    {% for subject in year.list %}
+                    {% regroup year.list by semester as semester_groups %}
+                    {% for semester in semester_groups %}
+                    <h4 class="curriculum-semester-heading">{{ semester.grouper }}</h4>
+                    {% for subject in semester.list %}
 
                         <div class="subject-item">
 
@@ -200,11 +206,12 @@
                             </div>
 
                             <span class="semester-label">
-                                {{ subject.semester }}
+                                {{ subject.units }} unit{{ subject.units|pluralize }}
                             </span>
 
                         </div>
 
+                    {% endfor %}
                     {% endfor %}
 
                 </div>
@@ -268,6 +275,7 @@
                 {% for skill in course.skills.all %}
                     <li class="course-content-item">
                         <h3>{{ skill.name }}</h3>
+                        {% if skill.category %}<span class="skill-category-label">{{ skill.get_category_display }}</span>{% endif %}
                         <p>{{ skill.description|default:"Description not available yet." }}</p>
                     </li>
                 {% empty %}

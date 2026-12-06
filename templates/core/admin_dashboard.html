@@ -41,7 +41,7 @@ Administrator Dashboard | Strand2Future
 
         <div class="admin-stat-item">
             <span>Available Courses</span>
-            <strong>{{ total_courses }}</strong>
+            <strong>{{ active_courses }}</strong>
         </div>
 
         <div class="admin-stat-item">
@@ -109,7 +109,7 @@ Administrator Dashboard | Strand2Future
             <h3>Course Management</h3>
 
             <p>
-                Manage available college courses,
+                Manage course availability,
                 subjects, careers, and skills.
             </p>
 
@@ -229,6 +229,38 @@ Administrator Dashboard | Strand2Future
         </article>
 
     </div>
+
+    {% if perms.courses.change_course %}
+    <div class="admin-section-heading">
+        <h2>Course Availability</h2>
+        <a href="{% url 'admin:courses_course_changelist' %}" class="btn-secondary">Manage Courses</a>
+    </div>
+    <div class="admin-activity-card">
+        <p>{{ active_courses }} active · {{ inactive_courses }} inactive · {{ total_courses }} total</p>
+        <p>Deactivation hides courses from new recommendations and catalog listings. Existing student records remain available. Affected unfinished assessments may require a restart.</p>
+        <div class="admin-table-wrapper">
+            <table class="admin-activity-table">
+                <thead><tr><th>Course</th><th>Code</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for course in managed_courses %}
+                <tr>
+                    <td>{{ course.name }}</td><td>{{ course.abbreviation }}</td>
+                    <td>{% if course.is_active %}<span class="history-status completed">Active</span>{% else %}<span class="history-status in-progress">Inactive</span>{% endif %}</td>
+                    <td><form method="post" action="{% url 'set_course_status' course.pk %}">
+                        {% csrf_token %}
+                        {% if course.is_active %}
+                        <button class="btn-secondary" type="submit" name="action" value="deactivate" aria-label="Deactivate {{ course.name }}">Deactivate</button>
+                        {% else %}
+                        <button class="btn-secondary" type="submit" name="action" value="activate" aria-label="Activate {{ course.name }}">Activate</button>
+                        {% endif %}
+                    </form></td>
+                </tr>
+                {% empty %}<tr><td colspan="4">No courses available.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
 
     <div class="admin-section-heading">
 

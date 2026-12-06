@@ -70,7 +70,7 @@ Assessment History | Strand2Future
 
         {% for attempt in attempts %}
 
-        <article class="history-card">
+        <article class="clickable-card history-card">
 
             <div class="history-card-header">
 
@@ -151,7 +151,7 @@ Assessment History | Strand2Future
 
                     <a
                         href="{% url 'assessment_results' attempt.id %}"
-                        class="btn-primary"
+                        class="btn-primary card-primary-link"
                     >
                         View Results
                     </a>
@@ -160,7 +160,7 @@ Assessment History | Strand2Future
 
                     <a
                         href="{% url 'assessment_take' attempt.id %}"
-                        class="btn-primary"
+                        class="btn-primary card-primary-link"
                     >
                         Resume Assessment
                     </a>

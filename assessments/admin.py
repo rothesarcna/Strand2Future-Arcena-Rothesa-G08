@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.forms.models import BaseInlineFormSet
 
 from .models import (
     AssessmentQuestion,
@@ -9,9 +10,18 @@ from .models import (
 )
 
 
+class QuestionOptionFormSet(BaseInlineFormSet):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.min_num = 2
+        self.validate_min = True
+
+
 class QuestionOptionInline(admin.TabularInline):
+    formset = QuestionOptionFormSet
 
     model = QuestionOption
+    min_num = 2
     extra = 0
     can_delete = False
 
@@ -39,7 +49,6 @@ class AssessmentQuestionAdmin(admin.ModelAdmin):
 
     list_editable = (
         "order",
-        "is_active",
     )
 
     ordering = (
@@ -82,6 +91,9 @@ class QuestionOptionAdmin(admin.ModelAdmin):
     inlines = [
         OptionCourseScoreInline,
     ]
+
+    def get_readonly_fields(self, request, obj=None):
+        return ("question",) if obj else ()
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -202,3 +214,4 @@ class AttemptAnswerAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+

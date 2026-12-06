@@ -11,7 +11,7 @@ from django.views.decorators.http import (
     require_safe,
     require_http_methods,
 )
-from django.db import transaction
+from django.db import IntegrityError, transaction
 
 from accounts.decorators import student_required
 
@@ -52,17 +52,15 @@ def register(request):
 
         if form.is_valid():
 
-            with transaction.atomic():
-                user = form.save()
-
-            login(request, user)
-
-            messages.success(
-                request,
-                "Your account was created successfully!"
-            )
-
-            return redirect_by_role(user)
+            try:
+                with transaction.atomic():
+                    user = form.save()
+            except IntegrityError:
+                form.add_error(None, "Account could not be saved. The username or email may already be in use.")
+            else:
+                login(request, user)
+                messages.success(request, "Your account was created successfully!")
+                return redirect_by_role(user)
 
         messages.error(
             request,
@@ -205,15 +203,15 @@ def edit_profile(request):
 
         if user_valid and student_valid:
 
-            user_form.save()
-            student_form.save()
-
-            messages.success(
-                request,
-                "Your profile was updated successfully!"
-            )
-
-            return redirect("profile")
+            try:
+                with transaction.atomic():
+                    user_form.save()
+                    student_form.save()
+            except IntegrityError:
+                user_form.add_error(None, "Profile could not be saved. The email may already be in use.")
+            else:
+                messages.success(request, "Your profile was updated successfully!")
+                return redirect("profile")
 
         messages.error(
             request,

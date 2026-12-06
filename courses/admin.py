@@ -36,6 +36,7 @@ class CourseAdmin(admin.ModelAdmin):
         "name",
         "abbreviation",
         "duration_years",
+        "is_active",
     )
 
     search_fields = (
@@ -46,6 +47,7 @@ class CourseAdmin(admin.ModelAdmin):
 
     list_filter = (
         "duration_years",
+        "is_active",
     )
 
     ordering = (
@@ -58,22 +60,26 @@ class CourseAdmin(admin.ModelAdmin):
         CourseSkillInline,
     ]
 
+    actions = ["activate_courses", "deactivate_courses"]
+
+    @admin.action(description="Activate selected courses", permissions=["change"])
+    def activate_courses(self, request, queryset):
+        self.message_user(request, f"{queryset.update(is_active=True)} courses activated.")
+
+    @admin.action(description="Deactivate selected courses", permissions=["change"])
+    def deactivate_courses(self, request, queryset):
+        self.message_user(request, f"{queryset.update(is_active=False)} courses deactivated.")
+
     def has_delete_permission(self, request, obj=None):
         return False
 
 
 @admin.register(Subject)
 class SubjectAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "id",
-        "course",
-        "__str__",
-    )
-
-    list_filter = (
-        "course",
-    )
+    list_display = ('subject_code', 'subject_name', 'course', 'year_level', 'semester', 'units')
+    list_filter = ('course', 'year_level', 'semester')
+    search_fields = ('subject_code', 'subject_name', 'course__name')
+    list_select_related = ('course',)
 
 
 @admin.register(Career)
@@ -87,11 +93,9 @@ class CareerAdmin(admin.ModelAdmin):
 
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "id",
-        "__str__",
-    )
+    list_display = ('name', 'category')
+    list_filter = ('category',)
+    search_fields = ('name', 'description')
 
 
 @admin.register(CourseCareer)

@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.db import transaction
 from django.shortcuts import (
     get_object_or_404,
     render,
@@ -93,12 +94,17 @@ def saved_courses(request):
 
 @student_required
 @require_POST
+@transaction.atomic
 def save_course(request, course_id):
 
     course = get_object_or_404(
-        Course,
+        Course.objects.select_for_update(),
         id=course_id,
     )
+
+    if not course.is_active:
+        messages.error(request, "This course is inactive and cannot be newly saved.")
+        return redirect_after_action(request)
 
     saved, created = SavedCourse.objects.get_or_create(
         student=request.user,

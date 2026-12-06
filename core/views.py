@@ -1,8 +1,10 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.core.exceptions import PermissionDenied
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_safe, require_POST
 
 from accounts.decorators import admin_required
 from accounts.models import StudentProfile
@@ -81,7 +83,7 @@ def dashboard(request):
 
     context = {
         "student_profile": student_profile,
-        "total_courses": Course.objects.count(),
+        "total_courses": Course.objects.filter(is_active=True).count(),
         "saved_courses_count": saved_courses.count(),
         "completed_assessments": completed_attempts.count(),
         "draft_attempt": draft_attempt,
@@ -131,6 +133,9 @@ def admin_dashboard(request):
         ).count(),
 
         "total_courses": Course.objects.count(),
+        "active_courses": Course.objects.filter(is_active=True).count(),
+        "inactive_courses": Course.objects.filter(is_active=False).count(),
+        "managed_courses": Course.objects.order_by("name") if request.user.has_perm("courses.change_course") else Course.objects.none(),
 
         "total_careers": Career.objects.count(),
 
@@ -167,3 +172,17 @@ def admin_dashboard(request):
         "core/admin_dashboard.html",
         context,
     )
+
+@admin_required
+@require_POST
+def set_course_status(request, course_id):
+    if not request.user.has_perm("courses.change_course"):
+        raise PermissionDenied
+    action = request.POST.get("action")
+    if action not in ("activate", "deactivate"):
+        from django.http import HttpResponseBadRequest
+        return HttpResponseBadRequest("Invalid course action.")
+    course = get_object_or_404(Course, pk=course_id)
+    Course.objects.filter(pk=course.pk).update(is_active=(action == "activate"))
+    messages.success(request, f"{course.name} is now {'active' if action == 'activate' else 'inactive'}.")
+    return redirect("admin_dashboard")

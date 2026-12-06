@@ -9,6 +9,7 @@ from courses.models import (
     CourseSkill,
 )
 
+from courses.skill_data import SKILL_CATEGORIES
 from studyguide.models import StudyTopic
 from studyguide.seed_data import CONTENT
 
@@ -93,6 +94,7 @@ class Command(BaseCommand):
 
                 skill, created = Skill.objects.get_or_create(
                     name=skill_name,
+                    defaults={"category": SKILL_CATEGORIES[skill_name]},
                 )
 
                 if created:
