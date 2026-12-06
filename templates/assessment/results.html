@@ -120,6 +120,8 @@
 
             </a>
 
+            <a href="{% url 'study_guide_detail' recommendation.course.id %}" class="btn-secondary">Explore Study Guide</a>
+
             {% if recommendation.course.id in saved_course_ids %}
 
                 <form method="POST"
