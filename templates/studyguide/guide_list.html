@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Advance Study Guide | Strand2Future
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/studyguide.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sg-page">
+
+    <section class="sg-hero">
+
+        <span class="sg-eyebrow">
+            PREPARE FOR YOUR FUTURE
+        </span>
+
+        <h1>Advance Study Guide</h1>
+
+        <p>
+            Build your confidence before entering college.
+            Explore essential topics and learning resources
+            for your preferred degree program.
+        </p>
+
+    </section>
+
+    <div class="sg-stats">
+
+        <article class="sg-stat">
+            <span>Degree Programs</span>
+            <strong>{{ total_courses }}</strong>
+        </article>
+
+        <article class="sg-stat">
+            <span>Available Guides</span>
+            <strong>{{ available_guides }}</strong>
+        </article>
+
+        <article class="sg-stat">
+            <span>Search Results</span>
+            <strong>{{ result_count }}</strong>
+        </article>
+
+    </div>
+
+    <section class="sg-section">
+
+        <div class="sg-section-heading">
+
+            <div>
+                <h2>Explore Study Guides</h2>
+                <p>
+                    Choose a course to discover
+                    what you can study in advance.
+                </p>
+            </div>
+
+        </div>
+
+        <form method="GET"
+              class="sg-search"
+              action="{% url 'study_guide_list' %}">
+
+            <input type="search"
+                   name="q"
+                   value="{{ search_query }}"
+                   placeholder="Search courses or degree programs..."
+                   aria-label="Search study guides">
+
+            <button type="submit"
+                    class="sg-button">
+                Search
+            </button>
+
+            {% if search_query %}
+                <a href="{% url 'study_guide_list' %}"
+                   class="sg-button sg-button-outline">
+                    Clear
+                </a>
+            {% endif %}
+
+        </form>
+
+        <div class="sg-grid">
+
+            {% for course in courses %}
+
+                <article class="sg-course-card">
+
+                    <div class="sg-course-icon">
+                        {{ course.abbreviation|default:"COURSE" }}
+                    </div>
+
+                    <h3>{{ course.name }}</h3>
+
+                    <p>
+                        {{ course.description|default:"Explore preparation topics for this degree program."|truncatewords:24 }}
+                    </p>
+
+                    <div class="sg-course-meta">
+
+                        <span>
+                            {{ course.topic_count }}
+                            Topic{{ course.topic_count|pluralize }}
+                        </span>
+
+                        {% if course.topic_count %}
+                            <span class="sg-status">
+                                Available
+                            </span>
+                        {% else %}
+                            <span class="sg-status sg-status-muted">
+                                Coming Soon
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <a href="{% url 'study_guide_detail' course.id %}"
+                       class="sg-button">
+
+                        {% if course.topic_count %}
+                            Explore Study Guide
+                        {% else %}
+                            View Guide Details
+                        {% endif %}
+
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="sg-empty">
+
+                    <h3>No courses found</h3>
+
+                    <p>
+                        Try searching for another course
+                        name or abbreviation.
+                    </p>
+
+                    <a href="{% url 'study_guide_list' %}"
+                       class="sg-button">
+                        View All Courses
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
