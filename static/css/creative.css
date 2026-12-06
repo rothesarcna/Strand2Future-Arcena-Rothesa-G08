@@ -1,0 +1,23 @@
+/* Soft 3D Edition: visual overrides only. */
+:root { --creative-shadow: 0 12px 28px rgba(24,77,57,.075), 0 2px 5px rgba(24,77,57,.035); }
+.app-layout, .main-wrapper { background: radial-gradient(ellipse at 95% 0%,#e0f1e6 0%,transparent 38%),#f3f7f4; }
+.sidebar { box-shadow: 4px 0 24px rgba(24,77,57,.045); }
+.nav-link.active { background: linear-gradient(125deg,#d6f1e3,#eef9f2); box-shadow: 0 5px 12px #236b4c12; }
+.student-welcome { position:relative; isolation:isolate; background:linear-gradient(120deg,#075e45,#13825e 60%,#66b795); padding-right:clamp(180px,32%,340px); min-height:220px; box-shadow:0 14px 30px #126b4930; border-radius:26px; }
+.student-welcome::after { content:""; position:absolute; pointer-events:none; width:clamp(170px,32%,320px); aspect-ratio:360/260; right:1%; top:50%; transform:translateY(-50%); background:url('../images/creative-graduation.svg') center/contain no-repeat; z-index:-1; }
+.student-welcome > div { position:relative; z-index:1; }
+.course-hero-card,.catalog-heading,.sg-hero,.hero-visual { background:radial-gradient(circle at 92% 12%,#fff0ca 0%,transparent 28%),linear-gradient(120deg,#d9f1e4,#f7fcf8); border-radius:26px; box-shadow:var(--creative-shadow); }
+.course-card,.student-stat-card,.student-quick-card,.student-recommendation-card,.recommendation-card,.saved-course-card,.history-card,.history-stat-card,.sg-course-card,.sg-topic-card,.assessment-card,.detail-section,.auth-card,.profile-card,.feature-card,.admin-module-card { border-radius:22px; box-shadow:var(--creative-shadow); }
+.course-card,.student-stat-card,.student-quick-card,.sg-course-card,.saved-course-card { transition:transform .2s ease,box-shadow .2s ease; }
+@media (hover:hover) { .course-card:hover,.student-stat-card:hover,.student-quick-card:hover,.sg-course-card:hover,.saved-course-card:hover { transform:translateY(-4px); box-shadow:0 16px 30px #245b4420; } }
+.course-card-icon,.student-stat-icon,.sg-course-icon,.saved-course-icon,.course-hero-icon,.catalog-heading-icon,.stat-icon { background:linear-gradient(145deg,#f5fff8,#b9e5ce); border:1px solid #ffffffa0; box-shadow:inset 0 2px 3px #fff9,0 5px 9px #226c4520; border-radius:16px; }
+.course-card:nth-child(3n+2) .course-card-icon,.student-stat-card:nth-child(2) .student-stat-icon,.sg-course-card:nth-child(3n+2) .sg-course-icon { background:linear-gradient(145deg,#fff8e6,#f4dda1); color:#805b20; }
+.course-card:nth-child(3n) .course-card-icon,.student-stat-card:nth-child(3) .student-stat-icon,.sg-course-card:nth-child(3n) .sg-course-icon { background:linear-gradient(145deg,#f1f8ff,#cbdff5); color:#345d86; }
+.course-content-item { background:linear-gradient(135deg,#fff,#eff8f2); box-shadow:0 3px 8px #245b4409; }
+.course-content-note { padding:12px; border-radius:12px; background:#f0f6f2; }
+.assessment-progress-fill { background:linear-gradient(90deg,#087f5b,#68bd8c); }
+.recommendation-first { box-shadow:0 10px 25px #087f5b20; }
+.auth-card { border-top:4px solid #79bf99; }
+.student-welcome-button,.primary-button,.btn-primary,.sg-button { box-shadow:0 4px 10px #145c3820; }
+@media(max-width:760px) { .student-welcome { padding:24px; padding-bottom:155px; } .student-welcome::after { width:180px; top:auto; bottom:0; right:50%; transform:translateX(50%); } }
+@media(prefers-reduced-motion:reduce) { .course-card,.student-stat-card,.student-quick-card,.sg-course-card,.saved-course-card { transition:none; } .course-card:hover,.student-stat-card:hover,.student-quick-card:hover,.sg-course-card:hover,.saved-course-card:hover { transform:none; } }
