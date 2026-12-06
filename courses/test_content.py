@@ -7,7 +7,7 @@ from django.test import TestCase
 
 from courses.models import Career, Skill
 from courses.career_data import CAREER_DESCRIPTIONS
-from courses.skill_data import SKILL_DESCRIPTIONS
+from courses.skill_data import SKILL_DESCRIPTIONS, SKILL_CATEGORIES
 from studyguide.seed_data import CONTENT
 
 
@@ -66,7 +66,7 @@ class EnrichCourseContentCommandTests(TestCase):
         ])
 
         Skill.objects.bulk_create([
-            Skill(name=name, description="")
+            Skill(name=name, description="", category=SKILL_CATEGORIES[name])
             for name in SKILL_DESCRIPTIONS
         ])
 
@@ -234,6 +234,7 @@ class EnrichCourseContentCommandTests(TestCase):
     def test_unmapped_skill_prevents_update(self):
         Skill.objects.create(
             name="Unmapped Test Skill",
+            category="Technical",
             description="",
         )
 
