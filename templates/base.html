@@ -5,6 +5,7 @@
 <head>
 
     <meta charset="UTF-8">
+    <script src="{% static 'js/appearance.js' %}"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon"
       type="image/png"
@@ -300,6 +301,7 @@
             </div>
 
             <div class="topbar-user">
+<label class="appearance-control"><span>Appearance</span><select data-theme-choice aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 
                 <div class="user-avatar">
 
@@ -355,6 +357,7 @@
         </a>
 
         <nav class="public-nav">
+<label class="appearance-control"><span>Appearance</span><select data-theme-choice aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 
             <a href="{% url 'home' %}#about">
                 About
