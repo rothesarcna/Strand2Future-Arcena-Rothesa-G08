@@ -87,6 +87,7 @@
 
             <h2>
                 {{ recommendation.course.name }}
+                {% if not recommendation.course.is_active %} (Inactive){% endif %}
             </h2>
 
             <p class="recommendation-abbreviation">
@@ -142,7 +143,7 @@
 
                 </form>
 
-            {% else %}
+            {% elif recommendation.course.is_active %}
 
                 <form method="POST"
                     action="{% url 'save_course' recommendation.course.id %}">

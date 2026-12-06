@@ -81,7 +81,8 @@ def generate_recommendations(attempt):
     ]
 
     scoring_rules = OptionCourseScore.objects.filter(
-        option_id__in=selected_option_ids
+        option_id__in=selected_option_ids,
+        course__is_active=True
     ).select_related("course")
 
     course_scores = defaultdict(int)

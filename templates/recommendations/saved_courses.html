@@ -60,7 +60,7 @@ Saved Courses | Strand2Future
 
             </div>
 
-            <h2>{{ item.course.name }}</h2>
+            <h2>{{ item.course.name }}{% if not item.course.is_active %} (Inactive){% endif %}</h2>
 
             <p class="saved-course-duration">
 

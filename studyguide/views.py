@@ -11,7 +11,7 @@ from courses.models import Course
 def guide_list(request):
     search_query = request.GET.get("q", "").strip()
 
-    courses = Course.objects.annotate(
+    courses = Course.objects.filter(is_active=True).annotate(
         topic_count=Count("study_topics", distinct=True),
         before_college_count=Count(
             "study_topics",

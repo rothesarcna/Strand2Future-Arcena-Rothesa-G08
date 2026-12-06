@@ -47,7 +47,8 @@ def get_assessment_signature():
 
     scoring_rules = list(
         OptionCourseScore.objects.filter(
-            option_id__in=option_ids
+            option_id__in=option_ids,
+        course__is_active=True
         ).order_by("id").values(
             "option_id",
             "course_id",
