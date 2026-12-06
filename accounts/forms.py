@@ -64,6 +64,8 @@ class StudentRegistrationForm(UserCreationForm):
 
 class UserProfileForm(forms.ModelForm):
 
+    email = forms.EmailField()
+
     class Meta:
         model = User
         fields = [
