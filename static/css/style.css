@@ -372,7 +372,8 @@ button {
     line-height: 1.7;
 }
 
-.primary-button {
+.primary-button,
+.btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -387,12 +388,14 @@ button {
     transition: 0.2s ease;
 }
 
-.primary-button:hover {
+.primary-button:hover,
+.btn-primary:hover {
     background: var(--primary-dark);
     transform: translateY(-1px);
 }
 
-.secondary-button {
+.secondary-button,
+.btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -405,7 +408,8 @@ button {
     font-weight: 700;
 }
 
-.secondary-button:hover {
+.secondary-button:hover,
+.btn-secondary:hover {
     background: #f7f9f8;
 }
 
@@ -1497,7 +1501,8 @@ button {
     border: none;
     background: transparent;
     font-family: inherit;
-    font-size: inherit;
+    font-size: 12px;
+    font-weight: 600;
     text-align: left;
 }
 
@@ -3595,4 +3600,35 @@ button {
 
 .assessment-notice p {
     margin: 0;
+}
+
+/* Shared action controls and keyboard accessibility */
+.btn-primary, .btn-secondary {
+    min-height: 44px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+}
+.btn-secondary {
+    border-color: #c5d9ce;
+    color: var(--primary-dark);
+}
+.btn-primary:focus-visible, .btn-secondary:focus-visible,
+.btn-danger:focus-visible, .btn-danger-outline:focus-visible,
+.nav-link:focus-visible, .card-link:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+button.btn-primary:disabled, button.btn-secondary:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+.course-card-footer { flex-wrap: wrap; }
+@media (max-width: 600px) {
+    .assessment-actions > .btn-primary,
+    .assessment-actions > .btn-secondary,
+    .saved-course-actions > a,
+    .saved-course-actions > form,
+    .saved-course-actions > form > button { width: 100%; }
 }
