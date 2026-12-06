@@ -64,16 +64,10 @@ class CourseAdmin(admin.ModelAdmin):
 
 @admin.register(Subject)
 class SubjectAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "id",
-        "course",
-        "__str__",
-    )
-
-    list_filter = (
-        "course",
-    )
+    list_display = ('subject_code', 'subject_name', 'course', 'year_level', 'semester', 'units')
+    list_filter = ('course', 'year_level', 'semester')
+    search_fields = ('subject_code', 'subject_name', 'course__name')
+    list_select_related = ('course',)
 
 
 @admin.register(Career)
@@ -87,11 +81,9 @@ class CareerAdmin(admin.ModelAdmin):
 
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "id",
-        "__str__",
-    )
+    list_display = ('name', 'category')
+    list_filter = ('category',)
+    search_fields = ('name', 'description')
 
 
 @admin.register(CourseCareer)
