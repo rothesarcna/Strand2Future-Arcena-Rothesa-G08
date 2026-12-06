@@ -86,7 +86,7 @@
                 </a>
 
                 <a href="{% url 'admin:studyguide_studytopic_changelist' %}" class="nav-link">
-                    <span class="nav-icon">▤</span>
+                    <span class="nav-icon" aria-hidden="true">&#128214;</span>
                     <span>Manage Study Topics</span>
                 </a>
 
@@ -170,7 +170,7 @@
 
                 {% if not user.is_superuser and user.is_active %}
                 <a href="{% url 'study_guide_list' %}" class="nav-link {% if request.resolver_match.url_name == 'study_guide_list' or request.resolver_match.url_name == 'study_guide_detail' %}active{% endif %}">
-                    <span class="nav-icon">▤</span>
+                    <span class="nav-icon" aria-hidden="true">&#128214;</span>
                     <span>Advance Study Guide</span>
                 </a>
                 {% endif %}
