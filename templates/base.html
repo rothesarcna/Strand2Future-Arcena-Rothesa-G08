@@ -64,7 +64,7 @@
                 <a href="{% url 'admin_dashboard' %}"
                    class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
 
-                    <span class="nav-icon">⌂</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg></span>
                     <span>Dashboard</span>
 
                 </a>
@@ -72,7 +72,7 @@
                 <a href="{% url 'admin:auth_user_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">♙</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg></span>
                     <span>Manage Users</span>
 
                 </a>
@@ -80,20 +80,20 @@
                 <a href="{% url 'admin:courses_course_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">▤</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span>
                     <span>Manage Courses</span>
 
                 </a>
 
                 <a href="{% url 'admin:studyguide_studytopic_changelist' %}" class="nav-link">
-                    <span class="nav-icon" aria-hidden="true">&#128214;</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2v15"/></svg></span>
                     <span>Manage Study Topics</span>
                 </a>
 
                 <a href="{% url 'admin:assessments_assessmentquestion_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">✦</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span>
                     <span>Manage Assessment</span>
 
                 </a>
@@ -101,7 +101,7 @@
                 <a href="{% url 'admin:assessments_questionoption_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">≡</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></span>
                     <span>Answer Options</span>
 
                 </a>
@@ -109,7 +109,7 @@
                 <a href="{% url 'admin:assessments_optioncoursescore_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">◎</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6"/></svg></span>
                     <span>Scoring Rules</span>
 
                 </a>
@@ -117,7 +117,7 @@
                 <a href="{% url 'admin:assessments_assessmentattempt_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">◷</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg></span>
                     <span>Assessment Records</span>
 
                 </a>
@@ -125,7 +125,7 @@
                 <a href="{% url 'admin:recommendations_recommendation_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">★</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span>
                     <span>Recommendations</span>
 
                 </a>
@@ -133,7 +133,7 @@
                 <a href="{% url 'admin:recommendations_savedcourse_changelist' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">♡</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
                     <span>Saved Courses</span>
 
                 </a>
@@ -141,7 +141,7 @@
                 <a href="{% url 'admin:index' %}"
                    class="nav-link">
 
-                    <span class="nav-icon">⚙</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7zM8 12l3 3 5-6"/></svg></span>
                     <span>Administration</span>
 
                 </a>
@@ -155,7 +155,7 @@
                 <a href="{% url 'dashboard' %}"
                    class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
 
-                    <span class="nav-icon">⌂</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg></span>
                     <span>Dashboard</span>
 
                 </a>
@@ -163,14 +163,14 @@
                 <a href="{% url 'course_list' %}"
                    class="nav-link {% if request.resolver_match.url_name == 'course_list' or request.resolver_match.url_name == 'course_detail' %}active{% endif %}">
 
-                    <span class="nav-icon">▤</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3-1 4 15-3 1z"/></svg></span>
                     <span>Course Catalog</span>
 
                 </a>
 
                 {% if not user.is_superuser and user.is_active %}
                 <a href="{% url 'study_guide_list' %}" class="nav-link {% if request.resolver_match.url_name == 'study_guide_list' or request.resolver_match.url_name == 'study_guide_detail' %}active{% endif %}">
-                    <span class="nav-icon" aria-hidden="true">&#128214;</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2v15"/></svg></span>
                     <span>Advance Study Guide</span>
                 </a>
                 {% endif %}
@@ -178,7 +178,7 @@
                 <a href="{% url 'assessment_start' %}"
                    class="nav-link {% if request.resolver_match.url_name == 'assessment_start' or request.resolver_match.url_name == 'assessment_take' %}active{% endif %}">
 
-                    <span class="nav-icon">✦</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/></svg></span>
                     <span>Career Assessment</span>
 
                 </a>
@@ -186,7 +186,7 @@
                 <a href="{% url 'assessment_history' %}"
                    class="nav-link {% if request.resolver_match.url_name == 'assessment_history' or request.resolver_match.url_name == 'assessment_delete' or request.resolver_match.url_name == 'assessment_results' %}active{% endif %}">
 
-                    <span class="nav-icon">◷</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12a9 9 0 1 1 3 7M3 4v8h8m1-5v5l4 2"/></svg></span>
                     <span>Assessment History</span>
 
                 </a>
@@ -194,7 +194,7 @@
                 <a href="{% url 'saved_courses' %}"
                 class="nav-link {% if request.resolver_match.url_name == 'saved_courses' %}active{% endif %}">
 
-                    <span class="nav-icon">♡</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
 
                     <span>Saved Courses</span>
 
@@ -219,7 +219,7 @@
                 <a href="{% url 'profile' %}"
                    class="nav-link {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'edit_profile' %}active{% endif %}">
 
-                    <span class="nav-icon">⚙</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
                     <span>My Profile</span>
 
                 </a>
@@ -235,7 +235,7 @@
                 <button type="submit"
                         class="nav-link logout-link">
 
-                    <span class="nav-icon">⇥</span>
+                    <span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 17l5-5-5-5m5 5H3m10-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></span>
                     <span>Log Out</span>
 
                 </button>
