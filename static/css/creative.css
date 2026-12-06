@@ -448,3 +448,20 @@ html[data-theme="dark"] :is(a,button,input,select,textarea):focus-visible{outlin
 @media(max-width:900px){.welcome-robot{inset:2% 8% 6% 32%;}.welcome-books{inset:38% 52% 6% 8%;}}
 @media(max-width:760px){.catalog-heading{min-height:0;padding:24px;flex-wrap:wrap;}.catalog-heading::before{inset:65% -20% -50% 10%;}.catalog-heading-icon,html[data-theme="dark"] .catalog-heading-icon{flex:0 0 100%;height:130px;max-width:none;}.course-card-icon,html[data-theme="dark"] .course-card-icon{height:100px;}.course-card-top,html[data-theme="dark"] .course-card-top{min-height:120px;}}
 @media(prefers-reduced-motion:reduce){:is(.student-welcome,.catalog-heading,.course-card,.student-stat-card,.student-recommendation-card) *{animation:none!important;transition:none!important;}}
+
+
+/* Whole-card navigation: native primary link with an expanded hit area. */
+.clickable-card { position: relative; isolation: isolate; cursor: pointer; }
+.clickable-card .card-primary-link { position: static; }
+.clickable-card .card-primary-link::after {
+    content: ""; position: absolute; inset: 0; z-index: 2;
+    border-radius: inherit;
+}
+.clickable-card a:not(.card-primary-link),
+.clickable-card button, .clickable-card input, .clickable-card select,
+.clickable-card textarea { position: relative; z-index: 3; }
+.clickable-card:hover { box-shadow: 0 10px 26px rgba(22, 78, 54, .20); }
+.clickable-card:focus-within { outline: 2px solid #268653; outline-offset: 3px; }
+html[data-theme="dark"] .clickable-card:focus-within { outline-color: #b4ebce; }
+.curriculum-semester-heading { margin: 18px 0 10px; font-size: 1rem; font-weight: 700; }
+.skill-category-label { display: inline-block; margin: 4px 0 8px; padding: 3px 9px; border: 1px solid currentColor; border-radius: 20px; font-size: .75rem; font-weight: 600; }

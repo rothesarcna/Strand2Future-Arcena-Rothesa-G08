@@ -64,7 +64,7 @@
 
         {% for recommendation in recommendations %}
 
-        <article class="recommendation-card
+        <article class="clickable-card recommendation-card
             {% if recommendation.rank == 1 %}
                 recommendation-first
             {% endif %}">
@@ -114,7 +114,7 @@
             <div class="saved-course-actions">
 
         <a href="{% url 'course_detail' recommendation.course.id %}"
-            class="btn-primary">
+            class="btn-primary card-primary-link" aria-label="View course details for {{ recommendation.course.name }}">
 
                 Explore Course
 

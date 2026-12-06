@@ -91,7 +91,7 @@ Advance Study Guide | Strand2Future
 
             {% for course in courses %}
 
-                <article class="sg-course-card">
+                <article class="clickable-card sg-course-card">
 
                     <div class="sg-course-icon">
                         {{ course.abbreviation|default:"COURSE" }}
@@ -123,7 +123,7 @@ Advance Study Guide | Strand2Future
                     </div>
 
                     <a href="{% url 'study_guide_detail' course.id %}"
-                       class="sg-button">
+                       class="sg-button card-primary-link" aria-label="Explore study guide for {{ course.name }}">
 
                         {% if course.topic_count %}
                             Explore Study Guide

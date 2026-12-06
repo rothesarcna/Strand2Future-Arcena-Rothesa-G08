@@ -46,7 +46,7 @@ Saved Courses | Strand2Future
 
         {% for item in saved_courses %}
 
-        <article class="saved-course-card">
+        <article class="clickable-card saved-course-card">
 
             <div class="saved-course-header">
 
@@ -83,7 +83,7 @@ Saved Courses | Strand2Future
             <div class="saved-course-actions">
 
                 <a href="{% url 'course_detail' item.course.id %}"
-                   class="btn-primary">
+                   class="btn-primary card-primary-link" aria-label="View course details for {{ item.course.name }}">
 
                     View Course
 

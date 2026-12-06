@@ -139,7 +139,7 @@ Student Dashboard | Strand2Future
 
             {% for item in latest_recommendations %}
 
-                <article class="student-recommendation-card" data-art="{{ item.course.abbreviation|lower }}">
+                <article class="clickable-card student-recommendation-card" data-art="{{ item.course.abbreviation|lower }}">
                     <div class="recommendation-art" aria-hidden="true"></div>
 
                     <div class="student-recommendation-top">
@@ -158,7 +158,7 @@ Student Dashboard | Strand2Future
                     </p>
 
                     <a href="{% url 'course_detail' item.course.id %}"
-                       class="btn-secondary">
+                       class="btn-secondary card-primary-link" aria-label="View course details for {{ item.course.name }}">
 
                         Explore Course
 

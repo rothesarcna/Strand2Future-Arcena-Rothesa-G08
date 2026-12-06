@@ -55,7 +55,7 @@
     <section class="course-grid">
 
         {% for course in courses %}
-            <article class="course-card" data-art="{{ course.abbreviation|lower }}">
+            <article class="clickable-card course-card" data-art="{{ course.abbreviation|lower }}">
 
                 <div class="course-card-top">
                     <span class="course-card-icon" aria-hidden="true"></span>
@@ -86,7 +86,7 @@
                     {% endif %}
 
                     <a href="{% url 'course_detail' course.id %}"
-                       class="card-link">
+                       class="card-link card-primary-link" aria-label="View course details for {{ course.name }}">
                         View Details <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
                     </a>
                 </div>
