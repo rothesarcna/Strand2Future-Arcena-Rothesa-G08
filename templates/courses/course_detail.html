@@ -102,6 +102,8 @@
 
                     </form>
 
+                    <a href="{% url 'study_guide_detail' course.id %}" class="btn-secondary">Explore Study Guide</a>
+
                     {% if is_saved %}
 
                         <a href="{% url 'saved_courses' %}"

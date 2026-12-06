@@ -85,6 +85,11 @@
 
                 </a>
 
+                <a href="{% url 'admin:studyguide_studytopic_changelist' %}" class="nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span>Manage Study Topics</span>
+                </a>
+
                 <a href="{% url 'admin:assessments_assessmentquestion_changelist' %}"
                    class="nav-link">
 
@@ -162,6 +167,13 @@
                     <span>Course Catalog</span>
 
                 </a>
+
+                {% if not user.is_superuser and user.is_active %}
+                <a href="{% url 'study_guide_list' %}" class="nav-link {% if request.resolver_match.url_name == 'study_guide_list' or request.resolver_match.url_name == 'study_guide_detail' %}active{% endif %}">
+                    <span class="nav-icon">▤</span>
+                    <span>Advance Study Guide</span>
+                </a>
+                {% endif %}
 
                 <a href="{% url 'assessment_start' %}"
                    class="nav-link {% if request.resolver_match.url_name == 'assessment_start' or request.resolver_match.url_name == 'assessment_take' %}active{% endif %}">

@@ -89,6 +89,8 @@ Saved Courses | Strand2Future
 
                 </a>
 
+                <a href="{% url 'study_guide_detail' item.course.id %}" class="btn-secondary">Study Guide</a>
+
                 <form method="POST"
                       action="{% url 'remove_saved_course' item.course.id %}">
 
