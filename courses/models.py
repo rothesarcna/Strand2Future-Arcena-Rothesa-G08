@@ -6,6 +6,7 @@ from django.db.models.functions import Lower, Trim
 
 
 class Course(models.Model):
+    is_active = models.BooleanField(default=True)
     name = models.CharField(max_length=150, unique=True)
     abbreviation = models.CharField(max_length=20)
     description = models.TextField()

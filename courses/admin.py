@@ -36,6 +36,7 @@ class CourseAdmin(admin.ModelAdmin):
         "name",
         "abbreviation",
         "duration_years",
+        "is_active",
     )
 
     search_fields = (
@@ -46,6 +47,7 @@ class CourseAdmin(admin.ModelAdmin):
 
     list_filter = (
         "duration_years",
+        "is_active",
     )
 
     ordering = (
@@ -57,6 +59,16 @@ class CourseAdmin(admin.ModelAdmin):
         CourseCareerInline,
         CourseSkillInline,
     ]
+
+    actions = ["activate_courses", "deactivate_courses"]
+
+    @admin.action(description="Activate selected courses", permissions=["change"])
+    def activate_courses(self, request, queryset):
+        self.message_user(request, f"{queryset.update(is_active=True)} courses activated.")
+
+    @admin.action(description="Deactivate selected courses", permissions=["change"])
+    def deactivate_courses(self, request, queryset):
+        self.message_user(request, f"{queryset.update(is_active=False)} courses deactivated.")
 
     def has_delete_permission(self, request, obj=None):
         return False
