@@ -67,7 +67,8 @@
         <article class="clickable-card recommendation-card
             {% if recommendation.rank == 1 %}
                 recommendation-first
-            {% endif %}">
+            {% endif %}" data-art="{{ recommendation.course.abbreviation|lower }}">
+            <div class="course-preview-art" aria-hidden="true"></div>
 
             <div class="recommendation-top">
 

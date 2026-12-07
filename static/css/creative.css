@@ -8,13 +8,13 @@ body{color:var(--ink);background:radial-gradient(ellipse at 12% 5%,#d5eddd,trans
 .sidebar-nav a.nav-link.active{background:linear-gradient(135deg,#e4f6e7,#cbe8d4);color:var(--forest);box-shadow:inset 0 1px 0 white,0 4px 10px #164e3612;}
 .student-welcome,.course-hero-card,.catalog-heading,.sg-hero{background:var(--hero);color:white;border:1px solid #ffffff30;border-radius:26px;box-shadow:0 14px 30px #164e3625;position:relative;isolation:isolate;}
 .student-welcome{padding:32px 40% 32px 32px;min-height:230px;}
-.student-welcome::after,.sg-hero::after{content:'';position:absolute;right:2%;top:50%;width:36%;height:110%;transform:translateY(-50%);background:url('../images/creative-graduation.svg') center/contain no-repeat;pointer-events:none;z-index:-1;}
+.student-welcome::after,.sg-hero::after{content:'';position:absolute;right:2%;top:50%;width:36%;height:110%;transform:translateY(-50%);background:url('../images/s2f-graduate.webp') center/contain no-repeat;pointer-events:none;z-index:-1;}
 .student-welcome h1,.course-hero-card h1,.catalog-heading h1,.sg-hero h1{color:#fff;font-size:clamp(25px,3vw,36px);line-height:1.22;letter-spacing:-.035em;}
 .student-welcome p,.course-hero-content>p,.catalog-heading p,.sg-hero p{color:#e5f5e9;opacity:1;}
 .course-hero-label,.catalog-heading .hero-tag,.student-welcome-label,.sg-eyebrow{color:#d9efc3;}
 .course-hero-card{padding:32px;min-height:230px;gap:20px;}
 .course-hero-content{min-width:0;flex:1;}
-.course-hero-icon,.catalog-heading-icon{flex:0 0 30%;width:30%;height:210px;background:var(--art,url('../images/creative-graduation.svg')) center/contain no-repeat;border:0;box-shadow:none;font-size:0;}
+.course-hero-icon,.catalog-heading-icon{flex:0 0 30%;width:30%;height:210px;background:var(--art,url('../images/s2f-graduate.webp')) center/contain no-repeat;border:0;box-shadow:none;font-size:0;}
 .catalog-heading-icon{max-width:240px;}
 .course-detail-top{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;}
 .back-link{display:inline-flex;padding:10px 14px;border-radius:12px;background:#fff;color:var(--forest);border:1px solid #dce9df;}
@@ -26,11 +26,11 @@ body{color:var(--ink);background:radial-gradient(ellipse at 12% 5%,#d5eddd,trans
 .student-stat-card:nth-child(2){background:linear-gradient(135deg,#fff6de,#f1dfac);}
 .student-stat-card:nth-child(3){background:linear-gradient(135deg,#e5f6ed,#b9dfce);}
 .student-stat-card .student-stat-icon{display:none;}
-.student-stat-card::after{content:'';position:absolute;right:0;bottom:4px;width:34%;height:85%;background:url('../images/creative-books.svg') center/contain no-repeat;z-index:-1;pointer-events:none;}
-.student-stat-card:nth-child(2)::after{background-image:url('../images/creative-bookmark.svg');}.student-stat-card:nth-child(3)::after{background-image:url('../images/creative-check.svg');}
+.student-stat-card::after{content:'';position:absolute;right:0;bottom:4px;width:34%;height:85%;background:url('../images/s2f-books.webp') center/contain no-repeat;z-index:-1;pointer-events:none;}
+.student-stat-card:nth-child(2)::after{background-image:url('../images/s2f-bookmark.webp');}.student-stat-card:nth-child(3)::after{background-image:url('../images/s2f-clipboard.webp');}
 .student-stat-card>span:not(.student-stat-icon),.student-stat-card small{color:#315b42;}.student-stat-card strong{font-size:clamp(27px,3vw,38px);color:var(--forest);}.student-stat-card small{font-weight:700;line-height:1.5;}
 .course-card-top{background:linear-gradient(145deg,#e7f4d9,#c3e6d2);border:1px solid #fff;border-radius:16px;padding:12px;min-height:130px;justify-content:space-between;}
-.course-card-icon{width:55%;height:108px;flex-shrink:0;margin:0;font-size:0;background:var(--art,url('../images/creative-books.svg')) center/contain no-repeat;border:0;box-shadow:none;}
+.course-card-icon{width:55%;height:108px;flex-shrink:0;margin:0;font-size:0;background:var(--art,url('../images/s2f-books.webp')) center/contain no-repeat;border:0;box-shadow:none;}
 .course-card .course-abbreviation{align-self:flex-start;background:#ffffffc9;color:var(--forest);margin:0;}
 .course-content-list{gap:10px;}.course-content-item{background:#f3f8f3;border:1px solid #dce9df;border-radius:15px;padding:16px;}.course-content-item h3{color:var(--forest);}.course-content-note{background:#eaf3e9;border-radius:12px;padding:12px;color:#385744;}
 .student-welcome-button,.course-bookmark-button,.btn-primary,.primary-button,.assessment-button,.catalog-search-button,.sg-button,.btn-secondary,.secondary-button,.profile-edit-btn,.auth-submit{border-radius:12px;min-height:44px;box-shadow:0 4px 10px #164e3615,inset 0 1px 0 #ffffff40;transition:box-shadow .2s,transform .2s;}
@@ -45,27 +45,27 @@ body{color:var(--ink);background:radial-gradient(ellipse at 12% 5%,#d5eddd,trans
 @media(max-width:760px){.student-welcome,.sg-hero{padding:24px 24px 155px;}.student-welcome::after,.sg-hero::after{width:180px;height:150px;top:auto;bottom:0;right:50%;transform:translateX(50%);}.course-hero-card{flex-wrap:wrap;padding:24px;}.course-hero-icon{flex:0 0 100%;height:150px;}.course-detail-top{flex-wrap:wrap;}.catalog-heading-icon{height:100px;}.student-stat-card{padding:18px;}.course-card-top{min-height:100px;}.course-card-icon{height:85px;}}
 @media(prefers-reduced-motion:reduce){.course-card,.student-stat-card,.student-quick-card,.sg-course-card,.saved-course-card,.nav-link,.assessment-option{transition:none;transform:none!important;}}
 @media(prefers-reduced-transparency:reduce){.sidebar,.topbar,.public-navbar{background:#f7fbf7;backdrop-filter:none;}:root{--glass:#f5fbf7;}}
-[data-art="computer"]{--art:url("../images/creative-computer.svg");}
-[data-art="health"]{--art:url("../images/creative-health.svg");}
-[data-art="engineering"]{--art:url("../images/creative-engineering.svg");}
-[data-art="business"]{--art:url("../images/creative-business.svg");}
-[data-art="communication"]{--art:url("../images/creative-communication.svg");}
-[data-art="books"]{--art:url("../images/creative-books.svg");}
+[data-art="computer"]{--art:url("../images/s2f-new-technology.webp");}
+[data-art="health"]{--art:url("../images/s2f-new-health.webp");}
+[data-art="engineering"]{--art:url("../images/s2f-new-engineering.webp");}
+[data-art="business"]{--art:url("../images/s2f-new-business.webp");}
+[data-art="communication"]{--art:url("../images/s2f-bacomm.webp");}
+[data-art="books"]{--art:url("../images/s2f-books.webp");}
 /* Approved dashboard concept: compact glass surfaces and rendered artwork. */
 .appearance-control{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--secondary)}
 .appearance-control select{font:inherit;min-height:40px;border:1px solid var(--border);border-radius:12px;padding:6px 10px;background:var(--white);color:var(--text)}
 .action-arrow{width:18px;height:18px;vertical-align:middle;flex:none}
 .student-welcome{background:linear-gradient(110deg,#07583e,#07835c 68%,#37b78a);padding:28px 43% 28px 30px;min-height:245px;overflow:hidden;border:2px solid #b8f5d9;box-shadow:0 14px 30px #087b4b25,inset 0 1px 8px #ffffff55}
-.student-welcome::after{background-image:url('../images/clay-student.webp');background-size:cover;right:0;top:0;transform:none;width:47%;height:100%;mask-image:linear-gradient(to right,transparent,#000 19%);}
+.student-welcome::after{background-image:url('../images/s2f-new-graduate.webp');background-size:cover;right:0;top:0;transform:none;width:47%;height:100%;mask-image:linear-gradient(to right,transparent,#000 19%);}
 .student-welcome>div{position:relative;z-index:1}.student-welcome-label{display:inline-block;background:#c8f4d8;color:#124b34;border-radius:30px;padding:6px 12px;opacity:1;letter-spacing:.06em}.student-welcome h1{font-size:clamp(26px,3vw,42px)}
 .student-welcome-button{align-items:center;gap:8px;border-radius:16px;margin:0 6px 6px 0}.welcome-secondary{background:#ffffff16;color:white;border-color:#d2f6e4}.welcome-secondary:hover{background:#ffffff30;color:white}
 .student-stat-card{min-height:118px;padding:16px 14px 16px 29%;border:2px solid #ffffffdc;box-shadow:0 8px 22px #19583a18,inset 0 1px 8px #fff;gap:3px;background:linear-gradient(135deg,#e8fff0,#b8eacb)}
 .student-stat-card:nth-child(2){background:linear-gradient(135deg,#fff9e9,#f8e3ad)}.student-stat-card:nth-child(3){background:linear-gradient(135deg,#e4faff,#b0e8ed)}
-.student-stat-card::after{left:3%;right:auto;top:12%;bottom:auto;width:24%;height:76%;background-image:url('../images/clay-stat-books.webp');mix-blend-mode:multiply;opacity:1}.student-stat-card:nth-child(2)::after{background-image:url('../images/clay-stat-bookmark.webp')}.student-stat-card:nth-child(3)::after{background-image:url('../images/clay-stat-check.webp')}
+.student-stat-card::after{left:3%;right:auto;top:12%;bottom:auto;width:24%;height:76%;background-image:url('../images/s2f-books.webp');mix-blend-mode:multiply;opacity:1}.student-stat-card:nth-child(2)::after{background-image:url('../images/s2f-bookmark.webp')}.student-stat-card:nth-child(3)::after{background-image:url('../images/s2f-clipboard.webp')}
 .student-stat-card strong{order:-1;line-height:1.1}.student-stat-card small{font-size:11px}.student-stat-card>span:not(.student-stat-icon){font-weight:650}
 .student-recommendation-card{position:relative;padding:9px 9px 16px;border:2px solid #fff;overflow:hidden;box-shadow:0 8px 24px #19583a15,inset 0 1px 5px #fff}
-.recommendation-art{width:100%;height:145px;border-radius:16px;background:var(--art,url('../images/creative-books.svg')) center/contain no-repeat,linear-gradient(130deg,#d5f6dd,#a8e5c1);margin-bottom:12px}
-[data-art="medical"]{--art:url('../images/clay-medical.webp')}[data-art="nursing"]{--art:url('../images/clay-nursing.webp')}[data-art="psychology"]{--art:url('../images/clay-psychology.webp')}
+.recommendation-art{width:100%;height:145px;border-radius:16px;background:var(--art,url('../images/s2f-books.webp')) center/contain no-repeat,linear-gradient(130deg,#d5f6dd,#a8e5c1);margin-bottom:12px}
+[data-art="medical"]{--art:url('../images/s2f-bsmt.webp')}[data-art="nursing"]{--art:url('../images/s2f-bsn.webp')}[data-art="psychology"]{--art:url('../images/s2f-bspsych.webp')}
 [data-art="nursing"] .recommendation-art{background-color:#ffe4c5;background-image:var(--art),linear-gradient(130deg,#fff1de,#ffd6ad)}[data-art="psychology"] .recommendation-art{background-image:var(--art),linear-gradient(130deg,#d9f3ff,#a9d7f4)}
 .student-recommendation-top{margin:0 0 8px;padding:0 9px}.student-recommendation-card h3,.student-recommendation-card p,.student-recommendation-card>a{margin-left:9px;margin-right:9px}.student-recommendation-card p{margin-bottom:10px}.student-recommendation-card>a{min-height:40px}
 .catalog-heading .hero-tag{color:#124b34;background:#d6f4df}.sidebar-nav a.nav-link.active{background:linear-gradient(135deg,#0c875a,#086344);color:#fff}.sidebar-nav a.nav-link.active .nav-icon{color:#fff}
@@ -350,8 +350,8 @@ html[data-theme="dark"] :is(a,button,input,select,textarea):focus-visible{outlin
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Dark appearance: preserve artwork and improve contrast. */
-html[data-theme="dark"] :is(.course-hero-icon,.catalog-heading-icon){background:var(--art,url('../images/creative-graduation.svg')) center/contain no-repeat;}
-html[data-theme="dark"] .course-card-icon{background:var(--art,url('../images/creative-books.svg')) center/contain no-repeat;}
+html[data-theme="dark"] :is(.course-hero-icon,.catalog-heading-icon){background:var(--art,url('../images/s2f-graduate.webp')) center/contain no-repeat;}
+html[data-theme="dark"] .course-card-icon{background:var(--art,url('../images/s2f-books.webp')) center/contain no-repeat;}
 html[data-theme="dark"] .course-card-top{background:linear-gradient(145deg,#294e40,#1c392f);border-color:#567e69;}
 html[data-theme="dark"] :is(input,textarea)::placeholder{color:#afc7ba;opacity:1;}
 html[data-theme="dark"] .sidebar{background:#192f27f5;border-right:1px solid #45685a;box-shadow:4px 0 24px #0002;}
@@ -364,21 +364,20 @@ html[data-theme="dark"] .course-card{box-shadow:inset 0 1px 0 #ffffff12,0 10px 2
 [data-art="bookmark"]{--art:url("../images/s2f-bookmark.webp");}
 [data-art="clipboard"]{--art:url("../images/s2f-clipboard.webp");}
 [data-art="cap"]{--art:url("../images/s2f-cap.webp");}
-[data-art="bsit"]{--art:url("../images/s2f-bsit.webp");}
-[data-art="bscs"]{--art:url("../images/s2f-bscs.webp");}
-[data-art="bsis"]{--art:url("../images/s2f-bsis.webp");}
-[data-art="bsce"]{--art:url("../images/s2f-bsce.webp");}
-[data-art="bsme"]{--art:url("../images/s2f-bsme.webp");}
-[data-art="bsee"]{--art:url("../images/s2f-bsee.webp");}
-[data-art="bsn"]{--art:url("../images/s2f-bsn.webp");}
-[data-art="bspsych"]{--art:url("../images/s2f-bspsych.webp");}
-[data-art="bsmt"]{--art:url("../images/s2f-bsmt.webp");}
-[data-art="bsa"]{--art:url("../images/s2f-bsa.webp");}
-[data-art="bsba"]{--art:url("../images/s2f-bsba.webp");}
-[data-art="bsentrep"]{--art:url("../images/s2f-bsentrep.webp");}
-[data-art="beed"]{--art:url("../images/s2f-beed.webp");}
-[data-art="bsed"]{--art:url("../images/s2f-bsed.webp");}
-[data-art="bacomm"]{--art:url("../images/s2f-bacomm.webp");}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .student-welcome::after {background:url('../images/s2f-graduate.webp') center/contain no-repeat; width:34%;height:88%;right:4%;top:6%;transform:none;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 12px 12px #0003);}
 .sg-hero::after {background-image:url('../images/s2f-books.webp');height:85%;}
@@ -465,3 +464,17 @@ html[data-theme="dark"] :is(a,button,input,select,textarea):focus-visible{outlin
 html[data-theme="dark"] .clickable-card:focus-within { outline-color: #b4ebce; }
 .curriculum-semester-heading { margin: 18px 0 10px; font-size: 1rem; font-weight: 700; }
 .skill-category-label { display: inline-block; margin: 4px 0 8px; padding: 3px 9px; border: 1px solid currentColor; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+
+/* Refreshed native-alpha artwork. Existing layouts and controls retained. */
+.welcome-robot{background-image:url('../images/s2f-new-dashboard.webp');inset:3% 2% 3% 2%;}
+.welcome-books{display:none;}
+.catalog-heading-icon,html[data-theme="dark"] .catalog-heading-icon{background-image:url('../images/s2f-new-catalog-robot.webp');}
+.sg-hero::after{background-image:url('../images/s2f-new-study.webp');background-size:contain;}
+.auth-heading .logo-icon{font-size:0;background:transparent url('../images/s2f-new-graduate.webp') center/contain no-repeat;width:96px;height:96px;margin-inline:auto;box-shadow:none;}
+.assessment-heading::before,.results-heading::before{content:"";display:block;width:112px;height:100px;margin:0 auto 12px;background:url('../images/s2f-new-catalog-robot.webp') center/contain no-repeat;}
+.results-heading::before{background-image:url('../images/s2f-new-graduate.webp');}
+
+
+
+
+
