@@ -46,7 +46,8 @@ Saved Courses | Strand2Future
 
         {% for item in saved_courses %}
 
-        <article class="saved-course-card">
+        <article class="clickable-card saved-course-card" data-art="{{ item.course.abbreviation|lower }}">
+            <div class="course-preview-art" aria-hidden="true"></div>
 
             <div class="saved-course-header">
 
@@ -60,7 +61,7 @@ Saved Courses | Strand2Future
 
             </div>
 
-            <h2>{{ item.course.name }}</h2>
+            <h2>{{ item.course.name }}{% if not item.course.is_active %} (Inactive){% endif %}</h2>
 
             <p class="saved-course-duration">
 
@@ -83,11 +84,13 @@ Saved Courses | Strand2Future
             <div class="saved-course-actions">
 
                 <a href="{% url 'course_detail' item.course.id %}"
-                   class="btn-primary">
+                   class="btn-primary card-primary-link" aria-label="View course details for {{ item.course.name }}">
 
                     View Course
 
                 </a>
+
+                <a href="{% url 'study_guide_detail' item.course.id %}" class="btn-secondary">Study Guide</a>
 
                 <form method="POST"
                       action="{% url 'remove_saved_course' item.course.id %}">

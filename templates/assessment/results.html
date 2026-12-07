@@ -64,10 +64,11 @@
 
         {% for recommendation in recommendations %}
 
-        <article class="recommendation-card
+        <article class="clickable-card recommendation-card
             {% if recommendation.rank == 1 %}
                 recommendation-first
-            {% endif %}">
+            {% endif %}" data-art="{{ recommendation.course.abbreviation|lower }}">
+            <div class="course-preview-art" aria-hidden="true"></div>
 
             <div class="recommendation-top">
 
@@ -87,6 +88,7 @@
 
             <h2>
                 {{ recommendation.course.name }}
+                {% if not recommendation.course.is_active %} (Inactive){% endif %}
             </h2>
 
             <p class="recommendation-abbreviation">
@@ -114,11 +116,13 @@
             <div class="saved-course-actions">
 
         <a href="{% url 'course_detail' recommendation.course.id %}"
-            class="btn-primary">
+            class="btn-primary card-primary-link" aria-label="View course details for {{ recommendation.course.name }}">
 
                 Explore Course
 
             </a>
+
+            <a href="{% url 'study_guide_detail' recommendation.course.id %}" class="btn-secondary">Explore Study Guide</a>
 
             {% if recommendation.course.id in saved_course_ids %}
 
@@ -140,7 +144,7 @@
 
                 </form>
 
-            {% else %}
+            {% elif recommendation.course.is_active %}
 
                 <form method="POST"
                     action="{% url 'save_course' recommendation.course.id %}">
@@ -220,4 +224,6 @@
         </a>
 
     </div>
+</div>
+
 {% endblock %}

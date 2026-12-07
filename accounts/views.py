@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.shortcuts import (
     render,
     redirect,
@@ -11,7 +12,7 @@ from django.views.decorators.http import (
     require_safe,
     require_http_methods,
 )
-from django.db import transaction
+from django.db import IntegrityError, transaction
 
 from accounts.decorators import student_required
 
@@ -52,17 +53,15 @@ def register(request):
 
         if form.is_valid():
 
-            with transaction.atomic():
-                user = form.save()
-
-            login(request, user)
-
-            messages.success(
-                request,
-                "Your account was created successfully!"
-            )
-
-            return redirect_by_role(user)
+            try:
+                with transaction.atomic():
+                    user = form.save()
+            except IntegrityError:
+                form.add_error(None, "Account could not be saved. The username or email may already be in use.")
+            else:
+                login(request, user)
+                messages.success(request, "Your account was created successfully!")
+                return redirect_by_role(user)
 
         messages.error(
             request,
@@ -205,15 +204,15 @@ def edit_profile(request):
 
         if user_valid and student_valid:
 
-            user_form.save()
-            student_form.save()
-
-            messages.success(
-                request,
-                "Your profile was updated successfully!"
-            )
-
-            return redirect("profile")
+            try:
+                with transaction.atomic():
+                    user_form.save()
+                    student_form.save()
+            except IntegrityError:
+                user_form.add_error(None, "Profile could not be saved. The email may already be in use.")
+            else:
+                messages.success(request, "Your profile was updated successfully!")
+                return redirect("profile")
 
         messages.error(
             request,
@@ -240,3 +239,20 @@ def edit_profile(request):
         "accounts/edit_profile.html",
         context,
     )
+
+@student_required
+@require_http_methods(["GET", "POST"])
+def delete_account(request):
+    if request.method == "POST":
+        with transaction.atomic():
+            user = get_object_or_404(get_user_model().objects.select_for_update(), pk=request.user.pk)
+            if user.is_staff or user.is_superuser or not user.is_active:
+                from django.core.exceptions import PermissionDenied
+                raise PermissionDenied
+            if not user.check_password(request.POST.get("password", "")):
+                return render(request, "accounts/delete_account.html", {"error": "Incorrect password."}, status=400)
+            user.delete()
+        logout(request)
+        messages.success(request, "Your account has been deleted.")
+        return redirect("home")
+    return render(request, "accounts/delete_account.html")

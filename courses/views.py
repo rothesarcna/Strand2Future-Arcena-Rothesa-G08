@@ -15,7 +15,7 @@ def course_list(request):
 
     search_query = request.GET.get("q", "").strip()
 
-    courses = Course.objects.all().order_by("name")
+    courses = Course.objects.filter(is_active=True).order_by("name")
 
     if search_query:
 

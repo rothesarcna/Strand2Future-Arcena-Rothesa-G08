@@ -19,7 +19,7 @@ Student Dashboard | Strand2Future
             </span>
 
             <h1>
-                Welcome, {{ user.first_name|default:user.username }}!
+                Welcome back, {{ user.first_name|default:user.username }}!
             </h1>
 
             <p>
@@ -32,7 +32,7 @@ Student Dashboard | Strand2Future
                 <a href="{% url 'assessment_take' draft_attempt.id %}"
                    class="student-welcome-button">
 
-                    Resume Assessment →
+                    Resume Assessment <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
 
                 </a>
 
@@ -41,7 +41,7 @@ Student Dashboard | Strand2Future
                 <a href="{% url 'assessment_results' latest_attempt.id %}"
                    class="student-welcome-button">
 
-                    View My Recommendations →
+                    View My Recommendations <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
 
                 </a>
 
@@ -50,14 +50,15 @@ Student Dashboard | Strand2Future
                 <a href="{% url 'assessment_start' %}"
                    class="student-welcome-button">
 
-                    Discover Your Career Path →
+                    Discover Your Career Path <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
 
                 </a>
 
             {% endif %}
-
+            <a class="student-welcome-button welcome-secondary" href="{% url 'course_list' %}">Explore Courses <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
         </div>
 
+        <div class="welcome-artwork" aria-hidden="true"><span class="welcome-robot"></span><span class="welcome-books"></span></div>
     </section>
 
     <!-- DATABASE-DRIVEN STATISTICS -->
@@ -73,7 +74,7 @@ Student Dashboard | Strand2Future
 
             <strong>{{ total_courses }}</strong>
 
-            <small>Explore course catalog →</small>
+            <small>Explore course catalog <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></small>
 
         </a>
 
@@ -86,7 +87,7 @@ Student Dashboard | Strand2Future
 
             <strong>{{ saved_courses_count }}</strong>
 
-            <small>View your collection →</small>
+            <small>View your collection <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></small>
 
         </a>
 
@@ -99,7 +100,7 @@ Student Dashboard | Strand2Future
 
             <strong>{{ completed_assessments }}</strong>
 
-            <small>View assessment history →</small>
+            <small>View assessment history <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></small>
 
         </a>
 
@@ -138,7 +139,8 @@ Student Dashboard | Strand2Future
 
             {% for item in latest_recommendations %}
 
-                <article class="student-recommendation-card">
+                <article class="clickable-card student-recommendation-card" data-art="{{ item.course.abbreviation|lower }}">
+                    <div class="recommendation-art" aria-hidden="true"></div>
 
                     <div class="student-recommendation-top">
 
@@ -148,7 +150,7 @@ Student Dashboard | Strand2Future
 
                     </div>
 
-                    <h3>{{ item.course.name }}</h3>
+                    <h3>{{ item.course.name }}{% if not item.course.is_active %} (Inactive){% endif %}</h3>
 
                     <p>
                         {{ item.course.abbreviation }}
@@ -156,7 +158,7 @@ Student Dashboard | Strand2Future
                     </p>
 
                     <a href="{% url 'course_detail' item.course.id %}"
-                       class="btn-secondary">
+                       class="btn-secondary card-primary-link" aria-label="View course details for {{ item.course.name }}">
 
                         Explore Course
 
@@ -212,6 +214,14 @@ Student Dashboard | Strand2Future
 
     <div class="student-quick-grid">
 
+        <a href="{% url 'study_guide_list' %}" class="student-quick-card">
+            <span class="student-stat-icon">▤</span>
+            <h3>Advance Study Guide</h3>
+            <p>Explore preparation topics and learning resources for your preferred course.</p>
+            <span class="student-quick-link">Start preparing <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+        </a>
+
+
         <a href="{% url 'assessment_start' %}"
            class="student-quick-card">
 
@@ -223,7 +233,7 @@ Student Dashboard | Strand2Future
                 Discover courses that match your interests.
             </p>
 
-            <span class="student-quick-link">Get started →</span>
+            <span class="student-quick-link">Get started <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
 
         </a>
 
@@ -238,7 +248,7 @@ Student Dashboard | Strand2Future
                 Learn about subjects, careers, and skills.
             </p>
 
-            <span class="student-quick-link">Browse courses →</span>
+            <span class="student-quick-link">Browse courses <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
 
         </a>
 
@@ -253,7 +263,7 @@ Student Dashboard | Strand2Future
                 Revisit your personal course collection.
             </p>
 
-            <span class="student-quick-link">View collection →</span>
+            <span class="student-quick-link">View collection <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
 
         </a>
 
@@ -268,7 +278,7 @@ Student Dashboard | Strand2Future
                 Review previous assessments and results.
             </p>
 
-            <span class="student-quick-link">View history →</span>
+            <span class="student-quick-link">View history <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
 
         </a>
 
@@ -306,13 +316,13 @@ Student Dashboard | Strand2Future
 
                 <div class="student-saved-info">
 
-                    <h3>{{ item.course.name }}</h3>
+                    <h3>{{ item.course.name }}{% if not item.course.is_active %} (Inactive){% endif %}</h3>
 
                     <p>{{ item.course.abbreviation }}</p>
 
                 </div>
 
-                <span class="student-quick-link">Explore →</span>
+                <span class="student-quick-link">Explore <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
 
             </a>
 

@@ -1,0 +1,64 @@
+<article class="sg-topic-card">
+
+    <div class="sg-topic-number">
+        {{ topic.order }}
+    </div>
+
+    <div class="sg-topic-content">
+
+        <span class="sg-topic-label">
+            PREPARATION TOPIC
+        </span>
+
+        <h3>{{ topic.title }}</h3>
+
+        {% if topic.description %}
+
+            <p class="sg-topic-description">
+                {{ topic.description|linebreaksbr }}
+            </p>
+
+        {% endif %}
+
+        {% if topic.learning_objectives %}
+
+            <div class="sg-objectives">
+
+                <h4>Learning Objectives</h4>
+
+                <p>
+                    {{ topic.learning_objectives|linebreaksbr }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        {% if topic.resource_url %}
+
+            <div class="sg-resource">
+
+                <div>
+
+                    <span>Recommended Resource</span>
+
+                    <strong>
+                        {{ topic.resource_title|default:"Learning Resource" }}
+                    </strong>
+
+                </div>
+
+                <a href="{{ topic.resource_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="sg-button sg-button-outline">
+                    Open Resource &#8599;
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</article>

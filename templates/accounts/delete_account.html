@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete Account | Strand2Future{% endblock %}
+{% block content %}
+<div class="auth-wrapper"><div class="auth-card" data-password-toggle>
+<h1>Delete your account?</h1>
+<p>This permanently deletes your student profile, assessment history, recommendations and saved courses. This cannot be undone.</p>
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}
+<div class="form-group"><label for="delete-password">Confirm your current password</label><input id="delete-password" name="password" type="password" autocomplete="current-password" required></div>
+<button type="submit" class="primary-button">Permanently delete my account</button>
+<a href="{% url 'profile' %}" class="secondary-button">Cancel</a>
+</form></div></div>
+{% endblock %}

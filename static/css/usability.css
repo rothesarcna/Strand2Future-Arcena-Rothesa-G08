@@ -1,0 +1,77 @@
+/* Readable typography and comfortable appearance. */
+body {font-size:16px;line-height:1.6}
+.subject-main strong {font-size:18px;line-height:1.4}
+.subject-main .subject-code {font-size:14px;line-height:1.5}
+.subject-main p {font-size:16px;line-height:1.65}
+.form-group label,.sidebar-nav .nav-link {font-size:15px}
+.password-wrap {position:relative;width:100%}
+.password-wrap input {width:100%;padding-right:54px!important}
+.password-eye {position:absolute;right:5px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:var(--secondary,#52665b);cursor:pointer;border-radius:8px}
+.eye-slash {position:absolute;width:25px;height:2px;background:currentColor;transform:rotate(-45deg)}
+html[data-theme="dark"] {--background:#192320;--white:#25332e;--text:#e0eae3;--secondary:#b3c6ba;--primary:#8bc6a5;--primary-dark:#a8d6ba;--forest:#a8d6ba;--ink:#e0eae3;--surface:#25332e;--glass:#25332e;--edge:#364740;--hero:linear-gradient(125deg,#253b31,#344b40);--lift:0 4px 16px #0002}
+html[data-theme="dark"] body {background:#192320;color:var(--text)}
+html[data-theme="dark"] :is(.sidebar,.topbar,.public-navbar,.card,.course-card,.auth-card,.profile-card,.detail-section,.assessment-card,.assessment-question,.recommendation-card,.sg-topic-card,.sg-course-card,.history-card) {background:#25332e;border-color:#364740}
+html[data-theme="dark"] :is(.subject-item,.profile-info,.assessment-option,.form-group input,.form-group select,.form-group textarea) {background:#2c3a34;border-color:#46594f;color:#e0eae3}
+html[data-theme="dark"] .assessment-option:has(input:checked) {background:#3b5145;border-color:#8bc6a5}
+html[data-theme="dark"] .subject-main p {color:#cbdad0}
+html[data-theme="dark"] .subject-code {color:#b3c6ba}
+html[data-theme="light"] .s2-landing {--lime:#c5f58e;--ink:#163c2b}
+html[data-theme="light"] .s2-landing .s2-launch {background:radial-gradient(ellipse at 75% 40%,#c4e8d1,#f3faf1 65%);color:#163c2b}
+html[data-theme="light"] .s2-landing .s2-intro h1 {color:#163c2b}
+html[data-theme="light"] .s2-intro h1 em {color:#24734c}
+html[data-theme="light"] .s2-intro p,html[data-theme="light"] .s2-launch .s2-kicker,html[data-theme="light"] .s2-scroll {color:#385b48!important}
+html[data-theme="light"] .s2-landing .s2-outline {color:#163c2b;border-color:#638b72}
+html[data-theme="light"] .s2-stage img {filter:drop-shadow(0 12px 16px #315d3926)}
+html[data-theme="light"] .s2-orbit {border-color:#639d7680}
+html[data-theme="dark"] .s2-landing {--paper:#25332e;--ink:#e0eae3;--lime:#b2d6a0}
+html[data-theme="dark"] .s2-landing .s2-launch {background:radial-gradient(ellipse at 75% 40%,#354b40,#192320 70%)}
+html[data-theme="dark"] .s2-features {background:#2c3a34}
+[data-art="bsit"]{--art:url("../images/s2f-bsit.webp");}
+[data-art="bscs"]{--art:url("../images/s2f-bscs.webp");}
+[data-art="bsis"]{--art:url("../images/s2f-bsis.webp");}
+[data-art="bsce"]{--art:url("../images/s2f-bsce.webp");}
+[data-art="bsme"]{--art:url("../images/s2f-bsme.webp");}
+[data-art="bsee"]{--art:url("../images/s2f-bsee.webp");}
+[data-art="bsn"]{--art:url("../images/s2f-bsn.webp");}
+[data-art="bspsych"]{--art:url("../images/s2f-bspsych.webp");}
+[data-art="bsmt"]{--art:url("../images/s2f-bsmt.webp");}
+[data-art="bsa"]{--art:url("../images/s2f-bsa.webp");}
+[data-art="bsba"]{--art:url("../images/s2f-bsba.webp");}
+[data-art="bsentrep"]{--art:url("../images/s2f-bsentrep.webp");}
+[data-art="beed"]{--art:url("../images/s2f-beed.webp");}
+[data-art="bsed"]{--art:url("../images/s2f-bsed.webp");}
+[data-art="bacomm"]{--art:url("../images/s2f-bacomm.webp");}
+
+/* Shared course artwork and accessible theme refinements. */
+[data-art="bsit"] { --art: url("../images/s2f-bsit.webp"); }
+[data-art="bscs"] { --art: url("../images/s2f-bscs.webp"); }
+[data-art="bsis"] { --art: url("../images/s2f-bsis.webp"); }
+[data-art="bsce"] { --art: url("../images/s2f-bsce.webp"); }
+[data-art="bsme"] { --art: url("../images/s2f-bsme.webp"); }
+[data-art="bsee"] { --art: url("../images/s2f-bsee.webp"); }
+[data-art="bsn"] { --art: url("../images/s2f-bsn.webp"); }
+[data-art="bspsych"] { --art: url("../images/s2f-bspsych.webp"); }
+[data-art="bsmt"] { --art: url("../images/s2f-bsmt.webp"); }
+[data-art="bsa"] { --art: url("../images/s2f-bsa.webp"); }
+[data-art="bsba"] { --art: url("../images/s2f-bsba.webp"); }
+[data-art="bsentrep"] { --art: url("../images/s2f-bsentrep.webp"); }
+[data-art="beed"] { --art: url("../images/s2f-beed.webp"); }
+[data-art="bsed"] { --art: url("../images/s2f-bsed.webp"); }
+[data-art="bacomm"] { --art: url("../images/s2f-bacomm.webp"); }
+
+.course-preview-art {
+    height: 132px;
+    width: 100%;
+    flex-shrink: 0;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    background: var(--art, url("../images/s2f-books.webp")) center / contain no-repeat, var(--art-panel, #e5f5e8);
+    background-origin: content-box, border-box;
+    padding: 10px;
+}
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] :is(.sg-course-card h3, .saved-course-card h2) { color: var(--text); }
+html[data-theme="dark"] :is(.saved-course-description, .saved-course-duration, .sg-course-card p) { color: var(--secondary); }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{{ course.name }} Study Guide | Strand2Future
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/studyguide.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sg-page">
+
+    <a href="{% url 'study_guide_list' %}"
+       class="sg-back">
+        &larr; All Study Guides
+    </a>
+
+    <section class="sg-hero">
+
+        <span class="sg-eyebrow">
+            YOUR COLLEGE PREPARATION
+        </span>
+
+        <h1>{{ course.name }}</h1>
+
+        <p>
+            {{ course.description|default:"Discover essential preparation topics for this degree program." }}
+        </p>
+
+        <div class="sg-hero-actions">
+
+            <a href="{% url 'course_detail' course.id %}"
+               class="sg-button sg-button-light">
+                View Course Information
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="sg-stats">
+
+        <article class="sg-stat">
+            <span>Total Topics</span>
+            <strong>{{ topic_count }}</strong>
+        </article>
+
+        <article class="sg-stat">
+            <span>Before College</span>
+            <strong>
+                {{ before_college_topics|length }}
+            </strong>
+        </article>
+
+        <article class="sg-stat">
+            <span>During College</span>
+            <strong>
+                {{ during_college_topics|length }}
+            </strong>
+        </article>
+
+    </div>
+
+    <div class="sg-notice">
+
+        <strong>About this study guide</strong>
+
+        <p>
+            These topics provide introductory learning
+            recommendations. They are not an official
+            university curriculum or a guarantee of
+            academic performance.
+        </p>
+
+    </div>
+
+    {% if topics %}
+
+        {% if before_college_topics %}
+
+            <section class="sg-section">
+
+                <div class="sg-section-heading">
+
+                    <div>
+                        <h2>Before College</h2>
+                        <p>
+                            Develop foundational knowledge
+                            before beginning your degree.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="sg-topic-list">
+
+                    {% for topic in before_college_topics %}
+
+                        {% include "studyguide/topic_card.html" with topic=topic %}
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        {% if year_groups %}
+
+            <section class="sg-section">
+
+                <div class="sg-section-heading">
+
+                    <div>
+                        <h2>During College</h2>
+                        <p>
+                            Explore additional preparation
+                            topics for each year level.
+                        </p>
+                    </div>
+
+                </div>
+
+                {% for year, year_topics in year_groups %}
+
+                    <h3 class="sg-year-heading">
+                        Year {{ year }}
+                    </h3>
+
+                    <div class="sg-topic-list">
+
+                        {% for topic in year_topics %}
+
+                            {% include "studyguide/topic_card.html" with topic=topic %}
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+    {% else %}
+
+        <section class="sg-empty">
+
+            <h2>Study Guide Coming Soon</h2>
+
+            <p>
+                Preparation topics for this degree
+                program are not available yet.
+                You can still explore its course information.
+            </p>
+
+            <a href="{% url 'course_detail' course.id %}"
+               class="sg-button">
+                Explore Course
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

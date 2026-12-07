@@ -10,7 +10,6 @@ admin.site.index_title = "System Management"
 
 
 urlpatterns = [
-
     path("admin/", admin.site.urls),
 
     path("", include("core.urls")),
@@ -21,13 +20,20 @@ urlpatterns = [
 
     path("assessment/", include("assessments.urls")),
 
-    path("recommendations/", include("recommendations.urls")),
+    path(
+        "recommendations/",
+        include("recommendations.urls"),
+    ),
 
+    path(
+        "study-guide/",
+        include("studyguide.urls"),
+    ),
 ]
 
 
 # ==========================================
-# PD3 CUSTOM ERROR HANDLERS
+# CUSTOM ERROR HANDLERS
 # ==========================================
 
 handler403 = "core.error_views.permission_denied"

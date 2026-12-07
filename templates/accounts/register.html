@@ -24,6 +24,10 @@
         <form method="POST">
             {% csrf_token %}
 
+            {% for error in form.non_field_errors %}
+                <p class="form-error" role="alert">{{ error }}</p>
+            {% endfor %}
+
             {% if form.errors %}
                 <div class="message-alert">
                     Please check the information you entered.
@@ -118,3 +122,4 @@
 </div>
 
 {% endblock %}
+

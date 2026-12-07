@@ -1,4 +1,6 @@
 
+import random
+
 from django import forms
 
 from .models import QuestionOption
@@ -41,3 +43,8 @@ class AssessmentForm(forms.Form):
                     help_text=question.category
                 )
             )
+
+            field = self.fields[f'question_{question.id}']
+            choices = list(field.choices)
+            random.Random(f"strand2future:{getattr(attempt, 'pk', None)}:{question.pk}").shuffle(choices)
+            field.choices = choices

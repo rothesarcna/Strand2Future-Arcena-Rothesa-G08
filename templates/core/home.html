@@ -1,166 +1,37 @@
-
 {% extends "base.html" %}
-
+{% load static %}
 {% block title %}Strand2Future | Choose Your Course{% endblock %}
-
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/landing.css' %}">{% endblock %}
 {% block content %}
-
-<section class="hero-section">
-
-    <div>
-        <span class="hero-tag">YOUR FUTURE STARTS HERE</span>
-
-        <h1>
-            Choose Your Course.
-            <span>Plan Your Future.</span>
-        </h1>
-
-        <p>
-            Not sure what college course to take?
-            Strand2Future helps you explore your interests,
-            discover suitable courses, and prepare for your college journey.
-        </p>
-
-        <div class="hero-actions">
-            <a href="{% url 'register' %}" class="primary-button">
-                Get Started →
-            </a>
-
-            <a href="#features" class="secondary-button">
-                Explore Features
-            </a>
-        </div>
-    </div>
-
-    <div class="hero-visual">
-
-        <div class="hero-visual-card">
-
-            <span class="hero-tag">COURSE DISCOVERY</span>
-
-            <h3>Find a course that fits you.</h3>
-
-            <p>
-                Discover college paths based on your interests and skills.
-            </p>
-
-            <div class="hero-course">
-                <div class="hero-course-icon">💻</div>
-                <div>
-                    <strong>Information Technology</strong>
-                    <span>Technology and computing</span>
-                </div>
-            </div>
-
-            <div class="hero-course">
-                <div class="hero-course-icon">📊</div>
-                <div>
-                    <strong>Business Administration</strong>
-                    <span>Business and management</span>
-                </div>
-            </div>
-
-            <div class="hero-course">
-                <div class="hero-course-icon">🎨</div>
-                <div>
-                    <strong>Multimedia Arts</strong>
-                    <span>Creativity and design</span>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
+<div class="s2-landing">
+<section class="s2-launch" aria-labelledby="launch-title">
+  <div class="s2-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="s2-stage" aria-hidden="true">
+    <div class="s2-orbit orbit-one"></div><div class="s2-orbit orbit-two"></div>
+    <img class="s2-mascot" src="{% static 'images/s2f-new-robot.webp' %}" alt="">
+    <img class="s2-satellite sat-one" src="{% static 'images/s2f-new-technology.webp' %}" alt="">
+    <img class="s2-satellite sat-two" src="{% static 'images/s2f-new-health.webp' %}" alt="">
+    <img class="s2-satellite sat-three" src="{% static 'images/s2f-new-engineering.webp' %}" alt="">
+    <img class="s2-satellite sat-four" src="{% static 'images/s2f-new-business.webp' %}" alt="">
+  </div>
+  <div class="s2-intro"><span class="s2-kicker">THE NEXT CHAPTER IS YOURS</span>
+    <h1 id="launch-title">Choose your course.<br><em>Plan your future.</em></h1>
+    <p>Not sure where to go after senior high? Discover courses that match your interests and take your first step toward college.</p>
+    <div class="s2-actions"><a class="s2-cta" href="{% url 'register' %}">Start your journey <span aria-hidden="true">↗</span></a><a class="s2-outline" href="{% url 'login' %}">I already have an account</a></div>
+    <a class="s2-scroll" href="#about">Discover how it works ↓</a>
+  </div>
 </section>
-
-<section class="about-section" id="about">
-    <div class="about-content">
-        <span class="hero-tag">ABOUT STRAND2FUTURE</span>
-        <h2>Making College Course Decisions Easier</h2>
-        <p>
-            Choosing a college course is an important decision, but not every
-            student knows which path to take. Strand2Future was created to help
-            Grade 11 and Grade 12 students better understand their interests,
-            discover possible college courses, and prepare for their future.
-        </p>
-        <p>
-            Through interest and skills assessments, course recommendations,
-            and course information, students can explore their options and
-            make more informed decisions about their college journey.
-        </p>
-    </div>
+<section id="about" class="s2-about"><span class="s2-kicker">01 / FIND YOUR DIRECTION</span><h2>Big decisions.<br>Small first steps.</h2><p>Strand2Future helps Grade 11 and Grade 12 students explore their interests, understand college options and prepare for the journey ahead. Your results are guidance, not a decision made for you.</p></section>
+<section id="features" class="s2-features"><span class="s2-kicker">02 / YOUR ROADMAP</span><h2>From curious to college-ready.</h2>
+  <article class="s2-chapter"><img loading="lazy" src="{% static 'images/s2f-new-dashboard.webp' %}" alt=""><div><span>STEP 01</span><h3>Discover yourself.</h3><p>Take an interest and skills assessment and receive ranked course recommendations based on your answers.</p></div></article>
+  <article class="s2-chapter"><img loading="lazy" src="{% static 'images/s2f-new-catalog-robot.webp' %}" alt=""><div><span>STEP 02</span><h3>Explore your options.</h3><p>Browse degree programs, representative curricula, careers and skills. Save the courses you want to revisit.</p><a href="{% url 'course_list' %}">Explore courses ↗</a></div></article>
+  <article class="s2-chapter"><img loading="lazy" src="{% static 'images/s2f-new-study.webp' %}" alt=""><div><span>STEP 03</span><h3>Prepare for what comes next.</h3><p>Use the Advance Study Guide to discover topics before and during college. Revisit your assessment history as your interests develop.</p></div></article>
 </section>
-
-<section class="features-section" id="features">
-
-    <div class="features-heading">
-        <h2>Explore Your College Journey</h2>
-
-        <p>
-            Get helpful tools to understand your interests,
-            discover possible courses, and prepare for college.
-        </p>
-    </div>
-
-    <div class="features-grid">
-
-        <div class="feature-card">
-            <div class="stat-icon">✓</div>
-            <h3>Interest and Skills Assessment</h3>
-            <p>
-                Answer questions about your interests and abilities
-                to help identify suitable college courses.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="stat-icon">✦</div>
-            <h3>Course Recommendations</h3>
-            <p>
-                Receive ranked course suggestions based on
-                your assessment answers.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="stat-icon">▤</div>
-            <h3>Course Exploration</h3>
-            <p>
-                Explore course descriptions, curricula,
-                possible careers, and related skills.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="stat-icon">⌕</div>
-            <h3>Advance Study Guide</h3>
-            <p>
-                Discover topics you can study before and
-                during your college journey.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="stat-icon">☆</div>
-            <h3>Saved Courses</h3>
-            <p>
-                Keep track of courses you are interested
-                in exploring.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="stat-icon">◷</div>
-            <h3>Assessment History</h3>
-            <p>
-                Review your previous assessment results
-                and compare your recommendations.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
+<section class="s2-faq"><span class="s2-kicker">03 / GOOD TO KNOW</span><h2>Still curious?</h2>
+<details><summary>Who is Strand2Future for?</summary><p>Senior high school students exploring possible college courses.</p></details>
+<details><summary>How are recommendations generated?</summary><p>Your assessment answers are scored using predefined course scoring rules. Results are ranked suggestions, not professional career advice.</p></details>
+<details><summary>Are the curricula official?</summary><p>No. They are representative examples; actual subjects and units vary by institution.</p></details>
+<details><summary>Can I revisit my results?</summary><p>Yes. Sign in to view your assessment history and saved courses.</p></details>
+<a class="s2-cta" href="{% url 'register' %}">Find your direction ↗</a></section>
+</div>
 {% endblock %}

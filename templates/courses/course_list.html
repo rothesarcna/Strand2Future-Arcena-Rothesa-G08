@@ -35,6 +35,7 @@
             <input
                 type="text"
                 name="q"
+                aria-label="Search courses"
                 placeholder="Search by course name, abbreviation, or description..."
                 value="{{ search_query }}"
             >
@@ -54,10 +55,10 @@
     <section class="course-grid">
 
         {% for course in courses %}
-            <article class="course-card">
+            <article class="clickable-card course-card" data-art="{{ course.abbreviation|lower }}">
 
                 <div class="course-card-top">
-                    <span class="course-card-icon">📘</span>
+                    <span class="course-card-icon" aria-hidden="true"></span>
                     <span class="course-abbreviation">
                         {{ course.abbreviation|default:"COLLEGE COURSE" }}
                     </span>
@@ -68,6 +69,10 @@
                 <p class="course-description">
                     {{ course.description|default:"Course description will be available soon."|truncatewords:25 }}
                 </p>
+
+                {% if user.is_authenticated and user.is_active and not user.is_staff and not user.is_superuser %}
+                    <a href="{% url 'study_guide_detail' course.id %}" class="card-link">Study Guide</a>
+                {% endif %}
 
                 <div class="course-card-footer">
                     {% if course.duration_years %}
@@ -81,8 +86,8 @@
                     {% endif %}
 
                     <a href="{% url 'course_detail' course.id %}"
-                       class="card-link">
-                        View Details →
+                       class="card-link card-primary-link" aria-label="View course details for {{ course.name }}">
+                        View Details <svg class="action-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
                     </a>
                 </div>
 
