@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.shortcuts import (
     render,
     redirect,
@@ -238,3 +239,20 @@ def edit_profile(request):
         "accounts/edit_profile.html",
         context,
     )
+
+@student_required
+@require_http_methods(["GET", "POST"])
+def delete_account(request):
+    if request.method == "POST":
+        with transaction.atomic():
+            user = get_object_or_404(get_user_model().objects.select_for_update(), pk=request.user.pk)
+            if user.is_staff or user.is_superuser or not user.is_active:
+                from django.core.exceptions import PermissionDenied
+                raise PermissionDenied
+            if not user.check_password(request.POST.get("password", "")):
+                return render(request, "accounts/delete_account.html", {"error": "Incorrect password."}, status=400)
+            user.delete()
+        logout(request)
+        messages.success(request, "Your account has been deleted.")
+        return redirect("home")
+    return render(request, "accounts/delete_account.html")
