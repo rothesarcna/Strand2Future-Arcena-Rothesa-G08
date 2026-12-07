@@ -91,7 +91,8 @@ Advance Study Guide | Strand2Future
 
             {% for course in courses %}
 
-                <article class="clickable-card sg-course-card">
+                <article class="clickable-card sg-course-card" data-art="{{ course.abbreviation|lower }}">
+                    <div class="course-preview-art" aria-hidden="true"></div>
 
                     <div class="sg-course-icon">
                         {{ course.abbreviation|default:"COURSE" }}

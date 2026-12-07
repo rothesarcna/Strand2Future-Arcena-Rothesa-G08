@@ -46,7 +46,8 @@ Saved Courses | Strand2Future
 
         {% for item in saved_courses %}
 
-        <article class="clickable-card saved-course-card">
+        <article class="clickable-card saved-course-card" data-art="{{ item.course.abbreviation|lower }}">
+            <div class="course-preview-art" aria-hidden="true"></div>
 
             <div class="saved-course-header">
 
