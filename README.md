@@ -6,18 +6,18 @@ A web-based college guidance system for Grade 11 and Grade 12 students, develope
 
 - Live URL: https://strand2future.onrender.com/
 - Repository: https://github.com/rothesarcna/Strand2Future-Arcena-Rothesa-G08
-- PD4 source baseline: `cc12c8c` (PR #28). Latest production release verification pending.
+- PD4 release: December 2026.
 
 ## Features
 
-- Student registration, username/password authentication and profile management.
-- Multiple-choice assessment with saved drafts, resumption and history.
+- Student registration, username/password authentication, profile management, password visibility and password-confirmed account deletion.
+- Multiple-choice assessment with stable per-attempt answer randomization, saved drafts, resumption and history.
 - Three ranked course recommendations using predefined weighted scoring rules.
 - Searchable course catalog, representative curriculum, careers and technical/soft skills.
 - Advance Study Guide with before-college and year-based during-college topics, objectives and external resources.
 - Saved courses and historical recommendations.
 - Staff dashboard and permission-controlled Django administration, including course activation/deactivation.
-- Responsive interface, light/dark/system appearance and custom error pages.
+- Responsive interface, animated landing page, 15 course-specific illustrations, light/dark/system appearance and custom error pages.
 
 ## Technology
 
@@ -73,16 +73,16 @@ python manage.py migrate --plan
 python manage.py test
 ```
 
-Reported integrated baseline: 219 tests passed in 10.328 seconds, no system check issues, no pending migrations, 48 manual acceptance checks user-confirmed. Automated tests use isolated in-memory SQLite. PostgreSQL migration checks were performed separately. Production settings simulation retained mail.E001 and security.W005/W021 exceptions (email disabled; HSTS subdomain and preload disabled). Latest live release verification remains pending.
+Latest local test output (December 7, 2026): 232 tests passed in 7.046 seconds, including 7 account deletion and 6 option randomization tests; no system check issues, no pending migrations in earlier checks. Automated tests use isolated in-memory SQLite. PostgreSQL migration checks were performed separately. Production settings simulation retained mail.E001 and security.W005/W021 exceptions (email disabled; HSTS subdomain and preload disabled). Latest live release verification remains pending.
 
 ## Content and limitations
 
-Reported inventory: 15 courses, 360 representative subjects, 71 careers, 58 skills, 45 before-college and 120 during-college topics, 10 questions, 50 options and 150 scoring rules. Curricula are illustrative; recommendations are not professionally validated psychometric advice. External resources are not hosted by the application. Full historical configuration versioning, PostgreSQL automated integration testing and formal production load testing remain future work.
+Reported inventory: 15 courses, 360 representative subjects, 71 careers, 58 skills, 45 before-college and 120 during-college topics, 10 questions, 50 options and 150 scoring rules. Curricula are illustrative; recommendations are not professionally validated psychometric advice. External resources are not hosted by the application. Email-based password recovery is not implemented. Full historical configuration versioning, PostgreSQL automated integration testing and formal production load testing remain future work.
 
 ## Documentation
 
 - `docs/Strand2Future-Arcena-Rothesa-G08-PD2.pdf`
 - `docs/Strand2Future-Arcena-Rothesa-G08-PD3.pdf`
-- `docs/Strand2Future-Arcena-Rothesa-G08-SRS.pdf`
+- `docs/Strand2Future-Arcena-Rothesa-G08-SDD.pdf`
 
 Development workflow: feature/fix/documentation branches → pull request to `develop` → verified release pull request to `main`.
