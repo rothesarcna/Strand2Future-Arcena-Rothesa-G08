@@ -62,7 +62,20 @@ Use Render with the `main` branch and hosted Supabase PostgreSQL. Configure `DEB
 
 ## Demonstration accounts
 
-Student and permission-limited administrator demo accounts must be verified before submission. Credentials have not been verified for this release; provide dedicated test credentials through the instructor-approved channel. Do not publish real user passwords or unrestricted production administrator credentials.
+The following dedicated test accounts are provided for system evaluation.
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Student | `pd2_student` | `S2FStudent@2026` |
+| Administrator | `pd2_admin` | `S2FAdmin@2026` |
+
+Login URL: https://strand2future.onrender.com/
+
+The student account provides access to the career assessment, course recommendations, course catalog, Advance Study Guide, saved courses and assessment history.
+
+The administrator account provides access to the administrator dashboard and authorized content management functions.
+
+These accounts are intended for demonstration and academic evaluation only.
 
 ## Testing
 
