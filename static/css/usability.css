@@ -75,3 +75,50 @@ html[data-theme="dark"] :is(.saved-course-description, .saved-course-duration, .
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Sidebar scrolling and navigation accessibility. */
+@media (min-width: 851px) {
+    .app-layout > .sidebar {
+        box-sizing: border-box;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary) transparent;
+    }
+
+    .sidebar > .sidebar-logo,
+    .sidebar > .sidebar-label,
+    .sidebar > .sidebar-nav,
+    .sidebar > .sidebar-footer {
+        flex-shrink: 0;
+    }
+
+    .sidebar-nav > .nav-link,
+    .sidebar-nav > form {
+        flex-shrink: 0;
+    }
+
+    .sidebar-nav .nav-link {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .sidebar-nav .nav-link:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+    }
+
+    .sidebar-footer {
+        margin-top: auto;
+    }
+}
+
+/* Preserve the natural page layout on smaller screens. */
+@media (max-width: 850px) {
+    .app-layout > .sidebar {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+}
